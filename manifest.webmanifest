@@ -1,0 +1,21 @@
+{
+  "name": "Knihovna – Viewer",
+  "short_name": "Knihovna",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111720",
+  "theme_color": "#111720",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
