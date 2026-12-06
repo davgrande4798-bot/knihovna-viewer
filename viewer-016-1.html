@@ -173,7 +173,7 @@ document.querySelector("aside .stats").after(summary);
 document.querySelector("aside .stats strong").textContent=all.length;
 document.querySelector("aside .stats strong").nextSibling.textContent=" knih v evidenci";
 $('pullBook').onclick=pullBook;
-const previousModeHandler=$('realMode').onclick;$('realMode').onclick=function(e){if(pulled)returnBook(true);return previousModeHandler.call(this,e)};
+const previousModeHandler=$('realMode').onclick;$('realMode').onclick=async function(e){if(pulled)returnBook(true);try{return await previousModeHandler.call(this,e)}finally{uploadedPlacementKey='';render()}};
 $('isolateBook').onclick=toggleIsolation;
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&pulled){returnBook();e.preventDefault()}});
 const oldRefresh=refresh;
