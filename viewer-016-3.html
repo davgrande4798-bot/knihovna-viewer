@@ -226,8 +226,8 @@ function loadLocal(){
 loadLocal();
 function refreshSummary(){
  const content=node("div");reading(content,all);
- const missing=all.filter(b=>!b.shelf);ul.replaceChildren(...missing.map(b=>node("li",b.series+" "+b.volume+" · "+b.language)));waiting.hidden=!missing.length;
- summary.replaceChildren(node("h2","Četba celé sbírky"),...Array.from(content.childNodes),node("p","Evidence: "+all.length+" knih · 3D model: "+D.books.length+" knih · bez umístění: "+missing.length,"read-note"),waiting);
+ const missing=all.filter(b=>!b.shelf),unique=new Set(all.map(b=>JSON.stringify([b.edition_key,b.language,b.volume]))).size;ul.replaceChildren(...missing.map(b=>node("li",b.series+" "+b.volume+" · "+b.language)));waiting.hidden=!missing.length;
+ summary.replaceChildren(node("h2","Četba celé sbírky"),...Array.from(content.childNodes),node("p","Evidence: "+all.length+" knih · 3D model: "+D.books.length+" knih · bez umístění: "+missing.length,"read-note"),node("p","Unikátní svazky: "+unique+" · další fyzické výtisky: "+(all.length-unique),"read-note"),waiting);
  document.querySelector("aside .stats strong").textContent=all.length;
 }
 function refreshLocalViews(){
@@ -413,13 +413,15 @@ const volInput=field("Číslo svazku","number");volInput.min=1;volInput.max=9999
 const dimFields=["Tloušťka hřbetu X (mm)","Výška Y (mm)","Šířka obálky / hloubka Z (mm)"].map(t=>{const e=field(t,"number");e.min=1;e.max=1000;e.step="any";return e});
 const addShelf=field("Cílová police","select");for(const sh of D.shelves)addShelf.add(new Option(sh+" · "+names[sh[0]],sh));
 const locFields=["X od levé stěny (mm)","Y nad dnem (mm)","Z od zadní stěny (mm)"].map(t=>{const e=field(t,"number");e.min=0;e.step="any";return e});
-const suggestBtn=node("button","Zkusit místo u stejné série"),commitAdd=node("button","Přidat / umístit do 3D"),inventoryOnly=node("button","Uložit jen do evidence");
-for(const b of [suggestBtn,commitAdd,inventoryOnly])b.type="button";commitAdd.className="active";
-const addActions=node("div",undefined,"edit-actions");addActions.append(suggestBtn,commitAdd,inventoryOnly,addBack);addPanel.append(addActions);
-let addingExisting=null,editionMap=new Map(),manualChoice=false;
+const manualToggle=node("button","Použít ruční souřadnice"),suggestBtn=node("button","Zkusit místo u stejné série"),commitAdd=node("button","Přidat / umístit do 3D"),inventoryOnly=node("button","Uložit jen do evidence");
+for(const b of [manualToggle,suggestBtn,commitAdd,inventoryOnly])b.type="button";commitAdd.className="active";
+const addActions=node("div",undefined,"edit-actions");addActions.append(suggestBtn,manualToggle,commitAdd,inventoryOnly,addBack);addPanel.append(addActions);
+let addingExisting=null,editionMap=new Map(),manualChoice=false,suggestedChoice=false;
+manualToggle.onclick=()=>{manualChoice=true;suggestedChoice=false;addNotice.textContent="Ruční umístění aktivní. Vyber polici a souřadnice, potom ulož do 3D."};
 function setAddMode(){const isNew=edSelect.value==="__new__";for(const e of [newTitle,newLang,newVariant])e.parentElement.hidden=!isNew||!!addingExisting;edSelect.disabled=!!addingExisting;volInput.disabled=!!addingExisting;}
-edSelect.onchange=()=>{setAddMode();manualChoice=false};
-for(const e of [addShelf,...locFields])e.oninput=()=>{manualChoice=true};
+edSelect.onchange=()=>{setAddMode();manualChoice=false;suggestedChoice=false};
+for(const e of [addShelf,...locFields])e.oninput=()=>{manualChoice=true;suggestedChoice=false};
+for(const e of [volInput,...dimFields,newTitle,newLang,newVariant])e.oninput=()=>{if(suggestedChoice){manualChoice=false;suggestedChoice=false}};
 function editionData(){if(addingExisting)return {series:addingExisting.series,language:addingExisting.language,edition_key:addingExisting.edition_key,volume:addingExisting.volume};const volume=Number(volInput.value);if(!Number.isInteger(volume)||volume<1||volume>9999)throw Error("Zadej platné číslo svazku.");if(edSelect.value!=="__new__"){const e=editionMap.get(edSelect.value);if(!e)throw Error("Vyber edici.");return {...e,volume}}
  const series=newTitle.value.trim(),language=newLang.value,variant=newVariant.value.trim();if(!series)throw Error("Zadej název série.");
  if(!variant&&[...editionMap.values()].some(e=>norm(e.series)===norm(series)&&e.language===language))throw Error("Tato série a jazyk už existují. Vyber existující edici nebo výslovně uveď odlišnou edici.");
@@ -431,7 +433,7 @@ function openAdd(b=null){
  edSelect.replaceChildren();for(const [k,e] of [...editionMap].sort((a,b)=>a[1].series.localeCompare(b[1].series,"cs")))edSelect.add(new Option(e.series+" · "+e.language+" · "+k,k));edSelect.add(new Option("Nová série nebo edice","__new__"));
  edSelect.value=b?b.edition_key:(editionMap.has(all.find(x=>bookKey(x)===bookSelect.value)?.edition_key)?all.find(x=>bookKey(x)===bookSelect.value).edition_key:edSelect.options[0].value);
  newTitle.value=newVariant.value="";newLang.value="CZ";volInput.value=b?String(b.volume):"";const saved=b&&placementState.extras.find(e=>e.id===bookKey(b));dimFields.forEach((f,i)=>f.value=saved?String(saved.size[i]):"");
- const series=editionDataSafe();const neighbor=series&&D.books.filter(x=>x.edition_key===series.edition_key).sort((a,b)=>b.volume-a.volume)[0];addShelf.value=neighbor?.shelf||D.shelves[0];locFields.forEach(e=>e.value="0");manualChoice=false;
+ const series=editionDataSafe();const neighbor=series&&D.books.filter(x=>x.edition_key===series.edition_key).sort((a,b)=>b.volume-a.volume)[0];addShelf.value=neighbor?.shelf||D.shelves[0];locFields.forEach(e=>e.value="0");manualChoice=false;suggestedChoice=false;
  addTitle.textContent=b?"Umístit evidovaný svazek":"Přidat novou mangu";addNotice.textContent=b?"Svazek už je započtený. Zadej skutečné rozměry; celkový počet se nezmění.":"Zadej sérii, číslo a skutečné rozměry. Pokud lze svazek bezpečně doplnit vedle série, nabídne se toto místo. Jinak ho lze uložit bez umístění.";
  inventoryOnly.hidden=!!b;setAddMode();editor.hidden=true;addPanel.hidden=false;
 }
@@ -455,7 +457,7 @@ function adjacentPlace(e,size){
  if(after&&upright(after)){const a=after.world_aabb_mm[0];tries.push({shelf:after.shelf,lo:[roundMove(a[0]-size[0]),roundMove(a[1]),roundMove(a[2])],rot:[1,2,3]})}
  return tries.find(p=>(!before||!after||(p.lo[0]>=before.world_aabb_mm[1][0]-.1&&p.lo[0]+size[0]<=after.world_aabb_mm[0][0]+.1))&&newSpace(size,p).ok)||null;
 }
-function setCandidate(p){addShelf.value=p.shelf;const d=placementShelf(p.shelf);locFields.forEach((f,k)=>f.value=String(roundMove(p.lo[k]-d.origin[k])));manualChoice=true}
+function setCandidate(p){addShelf.value=p.shelf;const d=placementShelf(p.shelf);locFields.forEach((f,k)=>f.value=String(roundMove(p.lo[k]-d.origin[k])));manualChoice=true;suggestedChoice=true}
 suggestBtn.onclick=()=>{if(!unlocked||addPanel.hidden)return;try{const p=adjacentPlace(editionData(),addSize());if(!p){addNotice.textContent="Bezpečná mezera v číselném pořadí nebyla nalezena. Zvol ruční umístění nebo ulož jen evidenci.";return}setCandidate(p);addNotice.textContent="Navrženo místo v "+p.shelf+" vedle série. Zkontroluj figurky a potvrď uložení."}catch(e){addNotice.textContent=e.message}};
 function manualPosition(){const vals=locFields.map(f=>f.value===""?NaN:Number(f.value)),d=placementShelf(addShelf.value);if(vals.some(x=>!Number.isFinite(x)))throw Error("Zadej souřadnice.");return {shelf:addShelf.value,lo:vals.map((x,k)=>x+d.origin[k]),rot:[1,2,3]}}
 function commitNew(only){
@@ -467,10 +469,10 @@ function commitNew(only){
   let p=null;if(!only){
    if(D.books.length>=511)throw Error("Byl dosažen limit 511 modelovaných knih této verze. Knihu můžeš uložit jen do evidence.");
    p=!manualChoice?adjacentPlace(e,size):manualPosition();
-   if(!p){addNotice.textContent="Nebyla nalezena volná mezera vedle série. Vyber ruční souřadnice (změň hodnotu) nebo klikni na Uložit jen do evidence.";return}
+   if(!p){addNotice.textContent="Nebyla nalezena volná mezera vedle série. Použij ruční souřadnice nebo ulož jen evidenci.";return}
    const check=newSpace(size,p);if(!check.ok)throw Error(check.reason+" Změň souřadnice nebo ulož jen evidenci.");
    if(figureShelves.has(p.shelf)&&!confirm("V polici "+p.shelf+" jsou evidované figurky bez přesné geometrie. Ověřil jsi fyzický prostor?"))return;
-   if(manualChoice&&!confirm("Uložit ručně zvolenou polohu? Číselné pořadí série se u ruční volby automaticky nekontroluje."))return;
+   if(manualChoice&&!suggestedChoice&&!confirm("Uložit ručně zvolenou polohu? Číselné pořadí série se u ruční volby automaticky nekontroluje."))return;
   }
   const wasExisting=!!addingExisting,id=addingExisting?bookKey(addingExisting):"LOCAL-"+crypto.randomUUID(),rec={...e,id,size,initial:p,reading_status:known?.reading_status||original.get(id)||"nezacato"};
   returnBook(true);saveExtra(rec);selected=0;rebuildInventory();closeAdd();query.value="";populate();bookSelect.value=id;syncEditor();
