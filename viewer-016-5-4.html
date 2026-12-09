@@ -709,7 +709,7 @@ function displayOptions(b,protectedCovers){
    const hidden=other.filter(q=>q.shelf===sh&&!coverClear(q.world_aabb_mm,[box]));if(hidden.length||!coverAtOwnSeries(box,same.map((q,j)=>({volume:q.volume,box:boxes[j]})),fixed))continue;
    const hiddenWidth=hidden.reduce((n,q)=>n+Math.max(0,Math.min(box[1][0],q.world_aabb_mm[1][0])-Math.max(box[0][0],q.world_aabb_mm[0][0])),0);
    const dist=Math.max(0,seriesMin-box[1][0],box[0][0]-seriesMax),travel=Math.abs(x-refLo[0])+Math.abs(z-refLo[2]);
-   const score=hiddenWidth*20+dist*5+travel*.25+Object.keys(changes).length*12+shift*.2;
+   const score=hiddenWidth*20+dist*5+travel*.25+Object.keys(changes).length*12+shift*1.25;
    out.push({id:b.id,series:b.series,shelf:sh,moves:{...changes,[b.id]:p},box,score,hidden:hidden.map(q=>q.series+" "+q.volume),shift,figure:figureShelves.has(sh)});
   }
  }
