@@ -656,11 +656,11 @@ function directUpdate(e){
  let sh=g.sh;
  if(g.all){
   const found=D.shelves.find(s=>{const d=moveShelf(s);return [0,1].every(k=>q[k]>=d.origin[k]&&q[k]<=d.origin[k]+d.size[k])});
-  if(!found){savePosition.disabled=true;moveMsg.textContent="Ukazatel je mimo prostor police. Přetáhni knihu do některé z polic.";markPath.setAttribute("stroke","#e45b5b");g.outside=true;return}
+  if(!found){savePosition.disabled=true;moveMsg.textContent="Ukazatel je mimo prostor police. Přetáhni knihu do některé z polic.";markPath.setAttribute("stroke","#e45b5b");g.outside=true;g.last="";return}
   sh=found;
  }
  const d=moveShelf(sh),size=g.size;
- if(size.some((v,k)=>v>d.size[k]+.05)){savePosition.disabled=true;moveMsg.textContent="Kniha se do cílové police v této orientaci nevejde.";markPath.setAttribute("stroke","#e45b5b");g.outside=true;return}
+ if(size.some((v,k)=>v>d.size[k]+.05)){savePosition.disabled=true;moveMsg.textContent="Kniha se do cílové police v této orientaci nevejde.";markPath.setAttribute("stroke","#e45b5b");g.outside=true;g.last="";return}
  g.outside=false;
  const lo=g.lo.map((v,k)=>k===g.axis?(sh===g.sh?v:d.origin[k]+g.local[k]):v+q[k]-g.start[k]);
  const snapped=dragSnap(lo,size,sh,[0,1,2].filter(k=>k!==g.axis));
