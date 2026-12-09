@@ -302,7 +302,7 @@ editor.append(node("p","Vyhledej knihu a uprav její četbu nebo umístění."))
 const searchLabel=node("label","Vyhledat svazek"),query=node("input");query.type="search";query.placeholder="Např. Berserk 26";searchLabel.append(query);editor.append(searchLabel);
 const bookLabel=node("label","Svazek"),bookSelect=node("select");bookLabel.append(bookSelect);editor.append(bookLabel);
 const readingEdit=node("section",undefined,"edit-section");readingEdit.append(node("h3","Četba"));editor.append(readingEdit);const stateLabel=node("label","Stav četby"),stateSelect=node("select");for(const [v,label] of Object.entries(labels))stateSelect.add(new Option(label,v));stateLabel.append(stateSelect);readingEdit.append(stateLabel);
-const actions=node("div",undefined,"edit-actions"),save=node("button","Uložit změnu"),lock=node("button","Ukončit EDIT");save.type=lock.type="button";actions.append(save);readingEdit.append(actions);const manageActions=node("section",undefined,"edit-section manage-actions");manageActions.append(node("h3","Správa knih"));editor.append(manageActions);const launchMove=node("button","Přesunout / otočit svazek ve 3D");launchMove.type="button";manageActions.append(launchMove);const undoMove=node("button","Vrátit poslední přesun / přeskládání");undoMove.type="button";manageActions.append(undoMove);const addManga=node("button","Přidat novou mangu"),placeMissing=node("button","Umístit evidovaný svazek");addManga.type=placeMissing.type="button";manageActions.prepend(addManga,placeMissing);dialog.append(editor);
+const actions=node("div",undefined,"edit-actions"),save=node("button","Uložit změnu"),lock=node("button","Ukončit EDIT");save.type=lock.type="button";actions.append(save);readingEdit.append(actions);const manageActions=node("section",undefined,"edit-section manage-actions");manageActions.append(node("h3","Správa knih"));editor.append(manageActions);const launchMove=node("button","Přesunout / otočit svazek ve 3D");launchMove.type="button";manageActions.append(launchMove);const undoMove=node("button","Vrátit poslední přesun / přeskládání");undoMove.type="button";manageActions.append(undoMove);const addManga=node("button","Přidat novou mangu"),placeMissing=node("button","Umístit evidovaný svazek");addManga.type=placeMissing.type="button";manageActions.insertBefore(addManga,launchMove);manageActions.insertBefore(placeMissing,launchMove);dialog.append(editor);
 const message=node("p",undefined,"edit-message");message.setAttribute("role","status");dialog.append(message);document.body.append(dialog);
 let unlocked=false;
 function populate(){
@@ -1170,7 +1170,7 @@ aside{background:#151b24;padding:14px;gap:12px;border-color:var(--ui-edge)}
 .manage-actions{display:grid;grid-template-columns:1fr;gap:7px}
 .manage-actions h3{grid-column:1/-1}
 .manage-actions button{text-align:left;min-height:42px;white-space:normal;overflow-wrap:anywhere}
-.manage-actions button:first-of-type,.readingEdit button,.edit-dialog .edit-actions button:first-child{background:#315373;border-color:#668bb4}
+.manage-actions button:first-of-type,.edit-dialog .edit-actions button:first-child{background:#315373;border-color:#668bb4}
 .edit-dialog #editTitle{font-size:20px}
 @media(min-width:1001px){.advanced-content{gap:8px}}
 @media(max-width:750px),(pointer:coarse) and (max-width:1000px){
