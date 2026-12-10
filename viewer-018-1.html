@@ -765,7 +765,7 @@ function workRefresh(){
  for(const {b,id} of order)if(b.shelf===sh&&!workParked.has(id)){const o=new Option(b.series+" "+b.volume+" ("+b.language+")",String(id));o.selected=workGroup.size?workGroup.has(id):prev.includes(String(id))||id===active;workGroupList.add(o)}
  workCount.textContent="Pracovní kroky: "+workSession.history.length+" · Odloženo: "+workParked.size+" · Skupina: "+(workGroup.size||1);
  workCommit.disabled=!!workParked.size||!workSession.history.length;workUndo.disabled=!workSession.history.length;
- workPark.disabled=workParked.has(active);workGroupClear.disabled=!workGroup.size;
+ workPark.disabled=workParked.has(active);workPark.textContent=workGroup.size?"Odložit celou skupinu":"Odložit vybraný svazek";workGroupClear.disabled=!workGroup.size;
  for(const b of rotationControls.querySelectorAll("button"))b.disabled=!!workGroup.size;
  savePosition.textContent="Potvrdit pozici do návrhu";stopMove.textContent="Zrušit celé přeskládávání";resetMove.textContent="Vrátit aktuální pracovní pozici";
 }
@@ -778,7 +778,7 @@ function workSelect(id,keepView=false,keepGroup=false){
  resetPosition();
  if(keepView){room=oldRoom;shelf=oldShelf;$("room").value=String(room);setOptions();setCamera(oldView);directAll=oldAll}
  else {directAll=false;az=0;el=directPlane==="top"?1.50:0}
- if(workParked.has(id)){moveMsg.textContent="Odložená kniha: přetáhni do volného místa nebo zvol cílovou polici. Původní místo může být obsazené.";movePreview.record=null;savePosition.disabled=true}
+ if(workParked.has(id)){applyMove(true);moveMsg.textContent="Odložená kniha: přetáhni do volného místa nebo zvol cílovou polici. "+moveMsg.textContent}
  mark.style.display="none";workRefresh();dragStyle();render();
 }
 function stageWork(){
@@ -813,7 +813,7 @@ workPark.onclick=()=>{
  const ids=workGroup.size?[...workGroup.keys()]:[movePreview.id];if(ids.some(i=>workParked.has(i)))return;
  const report=workValidate([],ids,true);if(!report.ok){moveMsg.textContent=report.reason;return}
  workHistory();workSession.figure||=report.figure;for(const i of ids)workParked.add(i);workGroup.clear();movePreview.record=null;previewRevision++;savePosition.disabled=true;
- const id=movePreview.id;workSelect(id,true);moveMsg.textContent="Odloženo "+ids.length+" knih. Vyber jinou knihu nebo odloženou znovu umísti.";
+ const id=movePreview.id,sh=D.books[id-1].shelf;const next=D.books.findIndex((b,i)=>b.shelf===sh&&!workParked.has(i+1))+1;if(next)workSelect(next,true);else{workChoose.value=String(id);workRefresh();render()}moveMsg.textContent="Odloženo "+ids.length+" knih. Vyber jinou knihu nebo odloženou znovu umísti.";
 };
 workGroupSeries.onclick=()=>{if(!movePreview)return;const b=D.books[movePreview.id-1];for(const o of workGroupList.options)o.selected=D.books[Number(o.value)-1].edition_key===b.edition_key};
 workGroupSet.onclick=()=>{
@@ -842,7 +842,7 @@ savePosition.onclick=()=>{if(workSession)stageWork();else priorSave()};
 stopMove.onclick=()=>endMove();workCancel.onclick=()=>endMove();
 workCommit.onclick=()=>{
  if(!workSession||!unlocked||directGesture||workParked.size||!workSession.history.length)return;
- if(movePreview.record&&!savePosition.disabled){moveMsg.textContent="Nejdřív potvrď rozpracovanou pozici nebo vyber další knihu.";return}
+ if(movePreview.record){moveMsg.textContent="Nejdřív potvrď platnou rozpracovanou pozici, vrať pracovní pozici nebo vyber další knihu.";return}
  const draft=placementState,old=workSession.original;
  const changed=Object.keys(draft.moves).filter(id=>JSON.stringify(draft.moves[id])!==JSON.stringify(old.moves[id]));
  for(const id of changed){const i=placementIndex.get(id)+1,p=draft.moves[id],b=D.books[i-1];if(!validPlacement(id,p)){moveMsg.textContent="Neplatná poloha: "+b.series+" "+b.volume;return}const others=[...D.books.filter((_,j)=>j!==i-1).map(b=>b.world_aabb_mm),...moveObstacles];if(others.some(x=>workOverlap(b.world_aabb_mm,x))||!workSupport(b.world_aabb_mm,b.shelf,others)){moveMsg.textContent="Finální kontrola neprošla: "+b.series+" "+b.volume;return}}
