@@ -1,0 +1,207 @@
+name: Missing covers retry V0.5
+on:
+  push:
+    branches: [cover-download-pilot-20261214]
+    paths: ['.github/workflows/cover-download-retry-v05.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: covers-bulk
+          run-id: 49384024661
+          github-token: ${{ github.token }}
+          path: input
+      - name: Validate and download missing covers
+        shell: bash
+        run: |
+          python -m pip install Pillow
+          cat > retry.py <<'PY'
+          import json, pathlib, hashlib, re, time, collections, urllib.request, urllib.error, urllib.parse, urllib.robotparser, html, io, zipfile, unicodedata
+          from html.parser import HTMLParser
+          from PIL import Image
+          BASE='https://www.obchod.crew.cz'
+          root=pathlib.Path('bulk');root.mkdir(exist_ok=True)
+          with zipfile.ZipFile('input/covers-all.zip') as archive:
+              original=json.loads(archive.read('report.json'))
+          assert len(original)==350 and len({r['id'] for r in original})==350
+          rows=[dict(r) for r in original if r['status']=='missing_or_needs_review']
+          assert len(rows)==52
+          old_hashes={r['sha256'] for r in original if r['status']=='candidate_downloaded'}
+          for r in rows:
+              for k in ('status','error','direct_error','approved'):r.pop(k,None)
+              if r['edition_key']=='One_Piece_JP':
+                  r.pop('direct',None)
+                  r['product_url']='https://www.shueisha.co.jp/books/items/contents.html?isbn=9784088725093'
+                  r['isbn']='9784088725093'
+          known={
+              ('Naruto_CZ',26):'https://www.obchod.crew.cz/im/coc/1280/0/content/530923/Naruto26_cover_CZ.jpg',
+              ('Fullmetal_Alchemist_CZ',2):'https://www.obchod.crew.cz/im/coc/1280/0/content/531665/FMA02_cover%20front_RGB.jpg',
+              ('Tokijsky_ghul_CZ',2):'https://www.obchod.crew.cz/im/coc/1280/0/content/531179/pcs_0-1476185648.jpg',
+              ('Utok_titanu_CZ',11):'https://www.obchod.crew.cz/im/coc/1280/0/content/531266/pcs_0-1490259495.jpg',
+          }
+          for r in rows:
+              if (r['edition_key'],r['volume']) in known:r['direct']=known[r['edition_key'],r['volume']]
+          agent='KnihovnaCoverResearch/0.5 (personal catalog)'
+          last={};rules={};blocked=set();cache={};records={}
+          def get(url,limit=15_000_000,check=True):
+              p=urllib.parse.urlsplit(url);origin=p.scheme+'://'+p.netloc
+              if p.scheme!='https' or not p.netloc or p.username:raise ValueError('invalid URL')
+              if origin in blocked:raise ValueError('host rate limited or denied')
+              if check and origin not in rules:
+                  rp=urllib.robotparser.RobotFileParser();rp.set_url(origin+'/robots.txt')
+                  try:rp.parse(get(origin+'/robots.txt',1000000,False).decode('utf-8','replace').splitlines());rules[origin]=rp
+                  except urllib.error.HTTPError as e:
+                      if e.code in (404,410):rules[origin]=None
+                      else:raise
+              rp=rules.get(origin)
+              if check and rp and not rp.can_fetch(agent,url):raise PermissionError('robots.txt denied')
+              time.sleep(max(0,max(1.5,(rp.crawl_delay(agent) or 0) if rp else 0)-(time.monotonic()-last.get(origin,0))))
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':agent,'Accept':'text/html,image/*,*/*;q=0.5'})
+                  with urllib.request.urlopen(req,timeout=15) as resp:
+                      b=resp.read(limit+1)
+                      if len(b)>limit:raise ValueError('too large')
+                      return b
+              except urllib.error.HTTPError as e:
+                  if e.code in (429,403):blocked.add(origin)
+                  raise
+              finally:last[origin]=time.monotonic()
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True);self.links=[];self.images=[];self.meta={};self.title='';self.intitle=False
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='a' and a.get('href'):self.links.append(a['href'])
+                  if t=='img':
+                      for k in ('src','data-src','data-original','data-lazy-src','data-large','data-zoom-image'):
+                          if a.get(k):self.images.append(a[k])
+                      for k in ('srcset','data-srcset'):
+                          if a.get(k):self.images.extend(v.strip().split()[0] for v in a[k].split(',') if v.strip())
+                  if t=='meta' and a.get('content'):self.meta[a.get('property') or a.get('name') or a.get('itemprop') or '']=a['content']
+                  if t=='title':self.intitle=True
+              def handle_endtag(self,t):
+                  if t=='title':self.intitle=False
+              def handle_data(self,d):
+                  if self.intitle:self.title+=d
+          def page(url):
+              if url not in cache:
+                  p=Page();p.feed(get(url,5000000).decode('utf-8','replace'));cache[url]=p
+              return cache[url]
+          def pidof(url):
+              m=re.search(r'/detail/komiks-(\d+)',url);return m.group(1) if m else ''
+          def matches(row,url):
+              s=urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit('/',1)[-1]);s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
+              if re.search(r'(?:^|-)(box|set|balicek|sada|poskozene|defekt|omnibus|deluxe|figur|tricko|limitovana|alternativni)(?:-|$)',s):return False
+              if row['edition_key']=='Poison_City_CZ':return 'poison-city' in s
+              return any(re.search(r'(?:^|-)'+re.escape(a)+r'-0?'+str(row['volume'])+r'(?:-|$)',s) for a in row['aliases'])
+          def imageurls(p,url,pid):
+              out=[]
+              for h in p.images+p.links+list(p.meta.values()):
+                  u=urllib.parse.urljoin(url,h)
+                  path=urllib.parse.unquote(urllib.parse.urlsplit(u).path)
+                  name=path.rsplit('/',1)[-1].lower()
+                  if pid:
+                      if '/content/'+pid+'/' not in path or not re.search(r'\.(jpg|jpeg|png|webp)$',name):continue
+                      if re.search(r'(back|zadni|hrbet|spine|galerie|gallery|preview|sample|ukazka)',name):continue
+                      if not (re.search(r'cover|ob[aá]l|^pcs_0(?:[-_.]|$)',name) or h==p.meta.get('og:image')):continue
+                      u=re.sub(r'/im/coc/\d+/\d+/content/','/im/coc/1280/0/content/',u)
+                  else:
+                      if h not in [p.meta.get('og:image'),p.meta.get('twitter:image'),p.meta.get('image')] and '9784088725093' not in path:continue
+                      if '9784088725093' not in path:continue
+                  if u.startswith('https://'):out.append(u.replace(' ','%20'))
+              return list(dict.fromkeys(out))
+          catalogs={}
+          def discover(url):
+              if url in catalogs:return catalogs[url]
+              found=[];todo=[url];seen=set()
+              while todo and len(seen)<15:
+                  u=todo.pop(0)
+                  if u in seen:continue
+                  seen.add(u)
+                  try:p=page(u)
+                  except Exception as e:
+                      print('CATALOG ERROR',u,str(e),flush=True);continue
+                  links=[urllib.parse.urljoin(u,h).split('#')[0] for h in p.links]
+                  for v in links:
+                      vp=urllib.parse.urlsplit(v);up=urllib.parse.urlsplit(url)
+                      if vp.netloc!=up.netloc:continue
+                      if pidof(v) or '/kniha/' in vp.path:found.append((v,p,u))
+                      elif vp.path.rstrip('/')==up.path.rstrip('/') and vp.query and re.search(r'(?:^|&)(?:page|strana|p|pg|offset|start|pageNumber)=\d+',vp.query,re.I) and v not in seen and v not in todo:todo.append(v)
+                  # no guessed pagination; only follow actual links
+              catalogs[url]=found;return found
+          def save(row,url,product=None):
+              raw=get(url);sha=hashlib.sha256(raw).hexdigest()
+              if sha in old_hashes or any(v.get('sha256')==sha for v in records.values()):raise ValueError('duplicate image content; manual review required')
+              with Image.open(io.BytesIO(raw)) as im:
+                  w,h=im.size;fmt=im.format;im.verify()
+              if fmt not in ('JPEG','PNG','WEBP') or min(w,h)<180 or not 1.15<=h/w<=2.1:raise ValueError('not a portrait cover: '+str((w,h,fmt)))
+              ext={'JPEG':'.jpg','PNG':'.png','WEBP':'.webp'}[fmt]
+              dest=root/'originaly'/row['edition_key']/('%03d_predni'%row['volume']+ext);dest.parent.mkdir(parents=True,exist_ok=True)
+              if dest.exists() and dest.read_bytes()!=raw:raise ValueError('refusing overwrite')
+              dest.write_bytes(raw)
+              row.update(status='candidate_downloaded',file=str(dest.relative_to(root)),sha256=sha,bytes=len(raw),pixels=[w,h],source=url,product_url=product or row.get('product_url',''),approved=False)
+          def record(r):
+              records[r['id']]=r;print(json.dumps(r,ensure_ascii=False),flush=True)
+              (root/'report.json').write_text(json.dumps(list(records.values()),ensure_ascii=False,indent=2))
+          def package(name):
+              (root/'summary.json').write_text(json.dumps(dict(collections.Counter(r.get('status') for r in records.values())),indent=2))
+              with zipfile.ZipFile(name,'w',zipfile.ZIP_DEFLATED) as z:
+                  for p in root.rglob('*'):
+                      if p.is_file():z.write(p,str(p.relative_to(root)))
+              with zipfile.ZipFile(name) as z:assert z.testzip() is None
+              print('ZIP',name, len(records),flush=True)
+          for r in rows:
+              if r['protected'] or r['uncertain']:
+                  r['status']='protected_existing_face' if r['protected'] else 'uncertain_edition';record(r)
+          for r in rows:
+              if r['id'] in records or not r.get('direct'):continue
+              try:save(r,r['direct']);record(r)
+              except Exception as e:r['direct_error']=str(e)
+          package('covers-retry-direct.zip')
+          # Remaining candidates: discover exact product identity using category links and known IDs.
+          for r in rows:
+              if r['id'] in records:continue
+              errors=[];cat=r['catalog_url'];pid=r['product_id'];product=r.get('product_url','')
+              try:
+                  choices=discover(cat) if cat else []
+                  exact=[(u,p,c) for u,p,c in choices if (not pid or pidof(u)==pid) and matches(r,u)]
+                  # Deduplicate product links; require a unique match.
+                  uniq={u.split('?')[0]:(u.split('?')[0],p,c) for u,p,c in exact}
+                  if len(uniq)==1:
+                      product,p,c=next(iter(uniq.values()));pid=pidof(product) or pid
+                      for u in imageurls(p,c,pid) if pid else []:
+                          try:save(r,u,product);break
+                          except Exception as e:errors.append(str(e))
+                  elif not product and pid:
+                      # Previously catalogued numerical ID plus volume slug; verify resulting page title before trusting.
+                      product=BASE+'/detail/komiks-'+pid+'-'+r['aliases'][0]+'-'+str(r['volume'])
+                  if r.get('status')!='candidate_downloaded' and product:
+                      p=page(product)
+                      if pid and not re.search(r'(?<!\d)'+str(r['volume'])+r'(?!\d)',p.title) and r['edition_key']!='Poison_City_CZ':raise ValueError('product title volume mismatch: '+p.title)
+                      for u in imageurls(p,product,pid):
+                          try:save(r,u,product);break
+                          except Exception as e:errors.append(str(e))
+                  if r.get('status')!='candidate_downloaded':raise ValueError('no unique cover: '+('; '.join(errors[-2:]) or str(len(uniq))+' product matches'))
+              except Exception as e:r.update(status='missing_or_needs_review',error=str(e),approved=False)
+              record(r)
+          package('covers-retry.zip')
+          
+          PY
+          python -m py_compile retry.py
+          python retry.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: covers-retry-v05
+          path: |
+            covers-retry.zip
+            covers-retry-direct.zip
+            bulk/report.json
+            bulk/summary.json
+          retention-days: 30
