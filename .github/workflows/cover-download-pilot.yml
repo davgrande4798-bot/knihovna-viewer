@@ -1,0 +1,54 @@
+name: Cover download pilot
+on:
+  push:
+    branches: [cover-download-pilot-20261214]
+    paths: ['.github/workflows/cover-download-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and validate sample covers
+        shell: bash
+        run: |
+          mkdir -p pilot
+          python - <<'PY'
+          import urllib.request, json, hashlib, pathlib, time
+          urls={
+            "Berserk_CZ_001": "https://www.obchod.crew.cz/im/coc/1280/0/content/576399/cover_image.1594113264.jpg",
+            "Berserk_CZ_003": "https://www.obchod.crew.cz/im/coc/1280/0/content/603699/cover_image.1595599473.jpg",
+          }
+          report=[]
+          for name,url in urls.items():
+              row={"id":name,"url":url}
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; personal cover catalog pilot)","Accept":"image/jpeg,image/*"})
+                  with urllib.request.urlopen(req,timeout=20) as res:
+                      b=res.read(10000001)
+                      row.update(http=res.status, mime=res.headers.get("Content-Type"), bytes=len(b))
+                  if len(b)>10000000 or len(b)<1000 or not b.startswith(b"\xff\xd8") or not b.endswith(b"\xff\xd9"):
+                      raise ValueError("Not a complete JPEG or outside size limit")
+                  pathlib.Path("pilot",name+".jpg").write_bytes(b)
+                  row.update(status="candidate_downloaded",sha256=hashlib.sha256(b).hexdigest())
+              except Exception as e:
+                  row.update(status="failed",error=str(e))
+              report.append(row)
+              print(json.dumps(row),flush=True)
+              time.sleep(2)
+          pathlib.Path("pilot/report.json").write_text(json.dumps(report,indent=2))
+          PY
+          python - <<'PY'
+          import zipfile,pathlib
+          with zipfile.ZipFile("cover-pilot.zip","w",zipfile.ZIP_DEFLATED) as z:
+              for p in pathlib.Path("pilot").iterdir(): z.write(p,p.name)
+          with zipfile.ZipFile("cover-pilot.zip") as z:
+              assert z.testzip() is None
+              print("ZIP OK",z.namelist())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cover-pilot
+          path: cover-pilot.zip
+          retention-days: 7
