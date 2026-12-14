@@ -1,0 +1,229 @@
+name: Full manga cover collection
+on:
+  push:
+    branches: [cover-download-pilot-20261214]
+    paths: ['.github/workflows/cover-download-bulk.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Install image validator
+        run: python -m pip install Pillow
+      - name: Collect public candidates
+        shell: bash
+        run: |
+          cat > collect.py <<'PY'
+          import json, pathlib, hashlib, re, time, collections, urllib.request, urllib.error, urllib.parse, urllib.robotparser, html, io, zipfile, unicodedata
+          from html.parser import HTMLParser
+          from PIL import Image
+          BASE='https://www.obchod.crew.cz'
+          root=pathlib.Path('bulk');root.mkdir(exist_ok=True)
+          groups="""Berserk_CZ|1-26|95053/komiks/berserk|berserk|| |576399 602363 603699 629084 641217 656140 672539 782869 798984 819736 836147 852577 862465 877575 898854 917980 932688 945410 977690 983049 1003645 1007486 1011634 1013583 1013788 1013891
+          Berserk_Deluxe_EN|1-7||berserk-deluxe-volume|1||
+          Bleach_CZ|1-48|21838/komiks/bleach|bleach|1,22||529947 - - - - - 530199 530252 530287 530344 530407 530439 530487 530518 530573 530612 530641 530640 530639 530950 530961 573176 573177 603123 626717 641218 655790 672312 777333 794877 819136 834230 849588 860240 872126 893967 916957 929640 941815 967743 982110 993984 1006384 1010622 1013551 1013680 - 1014078
+          Brutal_CZ|3-5|https://www.knihydobrovsky.cz/knihy/serie/brutal-zpoved-detektiva-z-oddeleni-vrazd-4443|brutal-zpoved-detektiva-z-oddeleni-vrazd,brutal|||
+          Dabel_v_detailu_CZ|1-1||dabel-v-detailu|||1013793
+          Death_Note_CZ|1-12|21669/komiks/death-note-zapisnik-smrti|death-note-zapisnik-smrti,death-note|1||
+          Fullmetal_Alchemist_CZ|1-27|21670/komiks/fullmetal-alchemist-ocelovy-alchymista|fullmetal-alchemist-ocelovy-alchymista,fullmetal-alchemist|1||531537 531665 531685 531700 531712 532075 532124 532155 532199 571714 571715 603134 629073 641219 656137 672313 782870 798985 819737 836148 852578 862466 877576 898855 917981 932689 945411
+          Kagurabachi_CZ|1-5|96037/komiks/kagurabaci|kagurabaci,kagurabachi|1|1|- 1011218
+          Kaidzu_8_CZ|1-14|95687/komiks/kaidzu-c-8|kaidzu-c-8-dil,kaidzu-c-8|1||879859 895501 917974 932536 945404 968874 983038 994066 1006778 1011219 1013565 1013712 1013851 1014265
+          Kral_developeru_CZ|1-3|96203/komiks/webtoony|kral-vsech-developeru,kral-developeru|||1013561 1013771 1014055
+          Muz_v_domacnosti_CZ|1-9|https://www.knihydobrovsky.cz/knihy/serie/muz-v-domacnosti-4535|muz-v-domacnosti|1||- - - - - - - - 971965
+          My_Hero_Academia_CZ|1-2|22436/komiks/my-hero-academia|my-hero-academia-moje-hrdinska-akademie,my-hero-academia|||
+          Naruto_CZ|1-72|21675/komiks/naruto|naruto|||529733 529751 529793 529815 529855 529898 529950 529982 529997 529998 530117 530237 530277 530334 530372 530409 530463 530481 530534 530567 530652 530653 530654 530655 530656 530923 530953 530967 531010 531020 531254 531263 531279 531286 531294 531605 531618 531634 531645 531658 532072 532098 532139 532170 532200 570842 570860 570863 626712 641223 655787 655788 672543 782871 794878 823971 836151 852579 860241 864814 879866 898858 917982 929639 939162 961538 983051 993979 1005128 1011641 1013625
+          Naruto_JP|1-1||naruto|1||
+          One_Piece_CZ|1-18|95813/komiks/one-piece|one-piece|||933685 937689 941817 959214 977681 982107 983057 993990 1005129 1007136 1009747 1011642 1013549 1013609 1013713 1013822 1013893 1014269
+          One_Piece_JP|1-1||one-piece|||
+          One_Punch_Man_CZ|1-12|95235/komiks/one-punch-man|one-punch-man|1||
+          Poison_City_CZ|1-1||poison-city|||1013790
+          Psycho_Pass_CZ|1-6|95413/komiks/psycho-pass|psycho-pass-inspektor-sin-ja-kogami,psycho-pass-inspektor-sinja-kogami,psycho-pass|||850335 850336 855531 858628 861574 866925
+          Sexualni_vychova_CZ|1-3|https://www.knihydobrovsky.cz/autori/tataki-kikiki-288930|sexualni-vychova-na-120|||
+          Tokijsky_ghul_CZ|1-14|21677/komiks/tokijsky-ghul|tokijsky-ghul|1||
+          Tokijsky_ghul_re_CZ|1-4|21677/komiks/tokijsky-ghul|tokijsky-ghul-re-dil,tokijsky-ghul-re|||
+          Utok_titanu_CZ|1-34|21678/komiks/utok-titanu|utok-titanu|1||
+          Utok_titanu_Divci|1-2|21678/komiks/utok-titanu|utok-titanu-ztracene-divky||1,2|
+          Utok_titanu_Eren|1-2|21678/komiks/utok-titanu|utok-titanu-eren||1,2|
+          Zabijak_demonu_CZ|1-23|95141/komiks/zabijak-demonu|zabijak-demonu-kimetsu-no-yaiba,zabijak-demonu|1||"""
+          direct="""Berserk_CZ 1:1594113264 3:1595599473 4:1607433450 5:1615926348 6:1623834709 7:1632494214 8:1641767759 9:1650876443 10:1658311223 11:1666094482 12:1674042608 13:1681482018 14:1690295382 15:1697828165 16:1702639279 17:1710749495 18:1716045205 19:1728660037 20:1736589638 21:1744289251 25:1779116968
+          Bleach_CZ 1:1688034843 28:1632348322 40:1724442562 42:1742390930 46:1773410405
+          Fullmetal_Alchemist_CZ 12:1594901856 26:1710749651 27:1716045462
+          Kaidzu_8_CZ 11:1766404582
+          Naruto_CZ 70:1758389952
+          One_Piece_CZ 10:1750068044"""
+          timestamps={}
+          for line in direct.splitlines():
+              k,*items=line.split()
+              for item in items:
+                  n,t=item.split(':');timestamps[k,int(n)]=t
+          rows=[]
+          for line in groups.splitlines():
+              k,span,cat,aliases,protect,uncertain,ids=line.split('|')
+              a,b=map(int,span.split('-'));ids=ids.split()
+              for n in range(a,b+1):
+                  pid=ids[n-a] if n-a<len(ids) and ids[n-a]!='-' else ''
+                  row=dict(edition_key=k,volume=n,catalog_url=cat if cat.startswith('https:') else BASE+'/kategorie-'+cat if cat else '',aliases=aliases.split(','),protected=str(n) in protect.split(','),uncertain=str(n) in uncertain.split(','),product_id=pid)
+                  row['id']='MANGA-'+k.upper()+'-%03d-001'%n
+                  t=timestamps.get((k,n))
+                  if t and pid:row['direct']=BASE+'/im/coc/1280/0/content/'+pid+'/cover_image.'+t+'.jpg'
+                  if k=='Berserk_Deluxe_EN':
+                      isbn=['9781506711980','9781506711997','9781506712000','9781506715216','9781506715223','9781506715230','9781506717906'][n-1]
+                      row['isbn']=isbn;row['direct']='https://images3.penguinrandomhouse.com/cover/'+isbn
+                  if k=='One_Piece_JP':row['direct']='https://dosbg3xlm0x1t.cloudfront.net/images/items/9784088725093/1200/9784088725093.jpg'
+                  if k=='Brutal_CZ' and n==3:row['product_url']='https://www.arkham.cz/brutal-3/'
+                  if k=='Sexualni_vychova_CZ' and n in (2,3):row['product_url']='https://www.knihydobrovsky.cz/kniha/sexualni-vychova-na-120-'+str(n)+'-'+{2:'619381183',3:'619381161'}[n]
+                  rows.append(row)
+          assert len(rows)==350
+          agent='KnihovnaCoverResearch/0.4 (personal catalog)'
+          last={};rules={};blocked=set();cache={};records={}
+          def get(url,limit=15_000_000,check=True):
+              p=urllib.parse.urlsplit(url);origin=p.scheme+'://'+p.netloc
+              if p.scheme!='https' or not p.netloc or p.username:raise ValueError('invalid URL')
+              if origin in blocked:raise ValueError('host rate limited or denied')
+              if check and origin not in rules:
+                  rp=urllib.robotparser.RobotFileParser();rp.set_url(origin+'/robots.txt')
+                  try:rp.parse(get(origin+'/robots.txt',1000000,False).decode('utf-8','replace').splitlines());rules[origin]=rp
+                  except urllib.error.HTTPError as e:
+                      if e.code in (404,410):rules[origin]=None
+                      else:raise
+              rp=rules.get(origin)
+              if check and rp and not rp.can_fetch(agent,url):raise PermissionError('robots.txt denied')
+              time.sleep(max(0,max(1.5,(rp.crawl_delay(agent) or 0) if rp else 0)-(time.monotonic()-last.get(origin,0))))
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':agent,'Accept':'text/html,image/*,*/*;q=0.5'})
+                  with urllib.request.urlopen(req,timeout=15) as resp:
+                      b=resp.read(limit+1)
+                      if len(b)>limit:raise ValueError('too large')
+                      return b
+              except urllib.error.HTTPError as e:
+                  if e.code in (429,403):blocked.add(origin)
+                  raise
+              finally:last[origin]=time.monotonic()
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True);self.links=[];self.images=[];self.meta={};self.title='';self.intitle=False
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='a' and a.get('href'):self.links.append(a['href'])
+                  if t=='img':
+                      for k in ('src','data-src','data-original','data-lazy-src','data-large','data-zoom-image'):
+                          if a.get(k):self.images.append(a[k])
+                      for k in ('srcset','data-srcset'):
+                          if a.get(k):self.images.extend(v.strip().split()[0] for v in a[k].split(',') if v.strip())
+                  if t=='meta' and a.get('content'):self.meta[a.get('property') or a.get('name') or a.get('itemprop') or '']=a['content']
+                  if t=='title':self.intitle=True
+              def handle_endtag(self,t):
+                  if t=='title':self.intitle=False
+              def handle_data(self,d):
+                  if self.intitle:self.title+=d
+          def page(url):
+              if url not in cache:
+                  p=Page();p.feed(get(url,5000000).decode('utf-8','replace'));cache[url]=p
+              return cache[url]
+          def pidof(url):
+              m=re.search(r'/detail/komiks-(\d+)',url);return m.group(1) if m else ''
+          def matches(row,url):
+              s=urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit('/',1)[-1]);s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
+              if re.search(r'(?:^|-)(box|set|balicek|sada|poskozene|defekt|omnibus|deluxe|figur|tricko|limitovana|alternativni)(?:-|$)',s):return False
+              if row['edition_key']=='Poison_City_CZ':return 'poison-city' in s
+              return any(re.search(r'(?:^|-)'+re.escape(a)+r'-0?'+str(row['volume'])+r'(?:-|$)',s) for a in row['aliases'])
+          def imageurls(p,url,pid):
+              out=[]
+              for h in p.images+p.links+list(p.meta.values()):
+                  u=urllib.parse.urljoin(url,h)
+                  if pid:
+                      if '/content/'+pid+'/' not in u or not re.search(r'/cover_image(?:\.[^/?]+)?\.(?:jpg|jpeg|png|webp)(?:\?|$)',u,re.I):continue
+                      u=re.sub(r'/im/coc/\d+/\d+/content/','/im/coc/1280/0/content/',u)
+                  else:
+                      if h not in [p.meta.get('og:image'),p.meta.get('twitter:image'),p.meta.get('image')]:continue
+                  if u.startswith('https://'):out.append(u)
+              return list(dict.fromkeys(out))
+          catalogs={}
+          def discover(url):
+              if url in catalogs:return catalogs[url]
+              found=[];todo=[url];seen=set()
+              while todo and len(seen)<15:
+                  u=todo.pop(0)
+                  if u in seen:continue
+                  seen.add(u)
+                  try:p=page(u)
+                  except Exception as e:
+                      print('CATALOG ERROR',u,str(e),flush=True);continue
+                  links=[urllib.parse.urljoin(u,h).split('#')[0] for h in p.links]
+                  for v in links:
+                      vp=urllib.parse.urlsplit(v);up=urllib.parse.urlsplit(url)
+                      if vp.netloc!=up.netloc:continue
+                      if pidof(v) or '/kniha/' in vp.path:found.append((v,p,u))
+                      elif vp.path.rstrip('/')==up.path.rstrip('/') and vp.query and re.search(r'(?:^|&)(?:page|strana|p|pg|offset|start|pageNumber)=\d+',vp.query,re.I) and v not in seen and v not in todo:todo.append(v)
+                  # no guessed pagination; only follow actual links
+              catalogs[url]=found;return found
+          def save(row,url,product=None):
+              raw=get(url);sha=hashlib.sha256(raw).hexdigest()
+              with Image.open(io.BytesIO(raw)) as im:
+                  w,h=im.size;fmt=im.format;im.verify()
+              if fmt not in ('JPEG','PNG','WEBP') or min(w,h)<180 or not 1.15<=h/w<=2.1:raise ValueError('not a portrait cover: '+str((w,h,fmt)))
+              ext={'JPEG':'.jpg','PNG':'.png','WEBP':'.webp'}[fmt]
+              dest=root/'originaly'/row['edition_key']/('%03d_predni'%row['volume']+ext);dest.parent.mkdir(parents=True,exist_ok=True)
+              if dest.exists() and dest.read_bytes()!=raw:raise ValueError('refusing overwrite')
+              dest.write_bytes(raw)
+              row.update(status='candidate_downloaded',file=str(dest.relative_to(root)),sha256=sha,bytes=len(raw),pixels=[w,h],source=url,product_url=product or row.get('product_url',''),approved=False)
+          def record(r):
+              records[r['id']]=r;print(json.dumps(r,ensure_ascii=False),flush=True)
+              (root/'report.json').write_text(json.dumps(list(records.values()),ensure_ascii=False,indent=2))
+          def package(name):
+              (root/'summary.json').write_text(json.dumps(dict(collections.Counter(r.get('status') for r in records.values())),indent=2))
+              with zipfile.ZipFile(name,'w',zipfile.ZIP_DEFLATED) as z:
+                  for p in root.rglob('*'):
+                      if p.is_file():z.write(p,str(p.relative_to(root)))
+              with zipfile.ZipFile(name) as z:assert z.testzip() is None
+              print('ZIP',name, len(records),flush=True)
+          for r in rows:
+              if r['protected'] or r['uncertain']:
+                  r['status']='protected_existing_face' if r['protected'] else 'uncertain_edition';record(r)
+          for r in rows:
+              if r['id'] in records or not r.get('direct'):continue
+              try:save(r,r['direct']);record(r)
+              except Exception as e:r['direct_error']=str(e)
+          package('covers-direct.zip')
+          # Remaining candidates: discover exact product identity using category links and known IDs.
+          for r in rows:
+              if r['id'] in records:continue
+              errors=[];cat=r['catalog_url'];pid=r['product_id'];product=r.get('product_url','')
+              try:
+                  choices=discover(cat) if cat else []
+                  exact=[(u,p,c) for u,p,c in choices if (not pid or pidof(u)==pid) and matches(r,u)]
+                  # Deduplicate product links; require a unique match.
+                  uniq={u.split('?')[0]:(u.split('?')[0],p,c) for u,p,c in exact}
+                  if len(uniq)==1:
+                      product,p,c=next(iter(uniq.values()));pid=pidof(product) or pid
+                      for u in imageurls(p,c,pid) if pid else []:
+                          try:save(r,u,product);break
+                          except Exception as e:errors.append(str(e))
+                  elif not product and pid:
+                      # Previously catalogued numerical ID plus volume slug; verify resulting page title before trusting.
+                      product=BASE+'/detail/komiks-'+pid+'-'+r['aliases'][0]+'-'+str(r['volume'])
+                  if r.get('status')!='candidate_downloaded' and product:
+                      p=page(product)
+                      if pid and not re.search(r'(?<!\d)'+str(r['volume'])+r'(?!\d)',p.title) and r['edition_key']!='Poison_City_CZ':raise ValueError('product title volume mismatch: '+p.title)
+                      for u in imageurls(p,product,pid):
+                          try:save(r,u,product);break
+                          except Exception as e:errors.append(str(e))
+                  if r.get('status')!='candidate_downloaded':raise ValueError('no unique cover: '+('; '.join(errors[-2:]) or str(len(uniq))+' product matches'))
+              except Exception as e:r.update(status='missing_or_needs_review',error=str(e),approved=False)
+              record(r)
+          package('covers-all.zip')
+          
+          PY
+          python collect.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: covers-bulk
+          path: |
+            covers-all.zip
+            covers-direct.zip
+            bulk/report.json
+            bulk/summary.json
+          retention-days: 30
