@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "MANGA-BERSERK_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/576399/cover_image.1594113264.jpg",
+    "sha256": "b515209ab935ae56133dd70a1e535a2063d6d3eee421194ac549fceef0edb75b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/602363/cover_image.1594819030.jpg",
+    "sha256": "4a96449f6e4ebfbad5c6bd3b843f9583a4123fa17243c7f1172ee48de51bf32c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/603699/cover_image.1595599473.jpg",
+    "sha256": "e13d33ab0530c368216b26b6cc3a0d3d40f9653f47d901d002a3d554874eb83c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/629084/cover_image.1607433450.jpg",
+    "sha256": "99a46c9aaa052862745b28c5e95c1f8657dc5f204e24bf7e0e994e6eb69299d7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/641217/cover_image.1615926348.jpg",
+    "sha256": "2048785baee1e4ecd0b20fb8063fea3b4ce1344d3cad937c087e939cb56e48ef",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/656140/cover_image.1623834709.jpg",
+    "sha256": "855edd5736a7f099b6b898227ab842d4f637cef9ad01ca197f8686baf66fd210",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672539/cover_image.1632494214.jpg",
+    "sha256": "52c0d6635d0498f49f993200846d3ea1797ff274ca77b2685f9d4640125f23ae",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/782869/cover_image.1641767759.jpg",
+    "sha256": "b3b32b439336f602873f5075146b7758edd084845b356baa140069c5b0fd3041",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/798984/cover_image.1650876443.jpg",
+    "sha256": "3aa283e204603720014c12816dc6b6c3775b701e4724a84c3b9f5a30b56ef6f9",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/819736/cover_image.1658311223.jpg",
+    "sha256": "deb0a1ea603633bc067ebb91d993c56a4b5e5b305bd1f3d9c5fbfd3e9b8482bf",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/836147/cover_image.1666094482.jpg",
+    "sha256": "252418f0ae4542d24f7da5db69535b2d79fefc4027a3d05b20ecb4504034c743",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/852577/cover_image.1674042608.jpg",
+    "sha256": "f7bd13dbfa7cbfac5541f3bcd03588eb404654aec5a1a3ab415b6c5f8aaec14d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/862465/cover_image.1681482018.jpg",
+    "sha256": "ec91e6475651dfb454583b46d300882328f7e38922c0cc50f95e5b31425e5618",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/877575/cover_image.1690295382.jpg",
+    "sha256": "6a36693eedac1dcbc0f08c24a111b3a6238e3d48b09bcde864a63a2fc582c5e3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/898854/cover_image.1697828165.jpg",
+    "sha256": "69527bd9b1b9fee07297805561a3f95b2ce3f84e6b1ee2ab664c529a4ac06ad2",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/917980/cover_image.1702639279.jpg",
+    "sha256": "0bc8f36709cbd5c9e3db3edda14d2d08454eaea74cdcc8dab8560c962c274574",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/932688/cover_image.1710749495.jpg",
+    "sha256": "dd2ed0b9a93866311d8cbd93b0373151e61395031fe8076817e38ea9de8c4423",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/945410/cover_image.1716045205.jpg",
+    "sha256": "798336cf221f50a0b217ff440c85952d2ba15fd103fe2299b8d820d5ba2498f3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-019-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/977690/cover_image.1728660037.jpg",
+    "sha256": "5c5950fa1bd76e32acf302209dc3cf112f2b41b24a1b3b188a11a8262d9e1c0f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-020-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/983049/cover_image.1736589638.jpg",
+    "sha256": "d4333bb47bb07f8dc223e9f1f77f06b5f1339736850101c3143d59d8755a1287",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-021-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1003645/cover_image.1744289251.jpg",
+    "sha256": "a52393150a622d8b64ef0a2991d519a966d7809459fae508a5368a3ae7004762",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-022-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1007486/cover_image.1757236218.jpg",
+    "sha256": "f475568de9788c3dd7f020b7289ee72859db2a669819a7678e5181093ac9aa94",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-023-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1011634/cover_image.1758385971.jpg",
+    "sha256": "f7eeaae991745f9880b9387f129f3e34fdddb6e34995311633a65f986441981b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-024-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013583/cover_image.1768228446.jpg",
+    "sha256": "9e48e77f33babd40bc90b3efef50da38fb92416a1f31066e166b6c32976fdc04",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-025-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013788/cover_image.1779116968.jpg",
+    "sha256": "b5c655468c67babca0d48cfcaef34375f2850bc4715c994299687e3c17f8b38b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_CZ-026-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013891/cover_image.1783947262.jpg",
+    "sha256": "2c91fe5384491252c8c720db00a04f128ca97379e70e4ccb3e931072f2542050",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BERSERK_DELUXE_EN-002-001",
+    "source": "https://images3.penguinrandomhouse.com/cover/9781506711997",
+    "sha256": "202404bd8ea3e9f2e909334f996eef0a97d024c0d35a148e396a1d10ee892ed4",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BERSERK_DELUXE_EN-003-001",
+    "source": "https://images3.penguinrandomhouse.com/cover/9781506712000",
+    "sha256": "b27e0396439786ca08a3fdb03972c3db3925a536ecced525411340dccf021b32",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BERSERK_DELUXE_EN-004-001",
+    "source": "https://images3.penguinrandomhouse.com/cover/9781506715216",
+    "sha256": "11b2918cb34a77f708a703975bb872a49aa0479912beef4c0d9c768adece883b",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BERSERK_DELUXE_EN-005-001",
+    "source": "https://images3.penguinrandomhouse.com/cover/9781506715223",
+    "sha256": "cb49e16838b96b21b69b138121a493ddb4e8ba471a1dc1b2702671339e4ceae7",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BERSERK_DELUXE_EN-006-001",
+    "source": "https://images3.penguinrandomhouse.com/cover/9781506715230",
+    "sha256": "a7e59123637e3c1427a30fa02b320cfefa7f67bee377673fc172d6d5956acf4f",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BERSERK_DELUXE_EN-007-001",
+    "source": "https://images3.penguinrandomhouse.com/cover/9781506717906",
+    "sha256": "3030b17868f04f7720a3b90dc31ad267b6e38b3ff030f0822923aee9ea62bc01",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529974/cover_image.1688034873.jpg",
+    "sha256": "8b0dda8156933d839ad21b10e9e7b4fbfe2bede3d216f9ac4493de8a42691074",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530002/cover_image.1688034899.jpg",
+    "sha256": "fd9e8ae84a47a650467b9c65d7d661bb5c3fa992b760131cf831da7b76f8844f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529991/cover_image.1688034914.jpg",
+    "sha256": "814b1f6a56b692323df179921951f008d0e3f11313d29df00674091dd4569bd4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529992/cover_image.1688034932.jpg",
+    "sha256": "0eb4f2e7a190158b55a7f38c80c502932dcc4c00c795fc689b5541fcd5d018f2",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529993/cover_image.1688034979.jpg",
+    "sha256": "76be128d7c05a303ec8a4f07aabdf2befb2b88096e6962fa48e814ad1dc659ce",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530199/cover_image.1688035030.jpg",
+    "sha256": "912164e274a22ff7f40d101b22fba9269fa618b01322f5c123b78857f3053bb8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530252/cover_image.1688035066.jpg",
+    "sha256": "679d88be0d283a163701067693c167892b11c0256950e06e9655d6f65a2364a1",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530287/cover_image.1688035081.jpg",
+    "sha256": "3dde9eab8ca4f1433a1076bef44b59bdb8b8cad1f52d3526d4632d5ad09ca324",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530344/cover_image.1688035100.jpg",
+    "sha256": "f68351b8f0b2b29b98b9b31d47aaa98e196b4ba3008af331aa142e3f501f3bb6",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530407/cover_image.1688035159.jpg",
+    "sha256": "f0abf83c63f1cd604d723eb71d4a9d0e2e302b2760f6d6015cb1441979e3b00e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530439/cover_image.1688035180.jpg",
+    "sha256": "acbc1d0c7f49569a0d32a31b13c5ed752bb7e26aae65434e2a654f4a747d0c05",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530487/cover_image.1688035201.jpg",
+    "sha256": "073211145209c77c664fb589f93e3e8ff7b574de8893477a9ca816e4e0904982",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530518/cover_image.1688035219.jpg",
+    "sha256": "d30ced02f2540532bc1ebfcd4dfdb689ef20f04c832ab4d6e4014897635712d0",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530573/cover_image.1688035248.jpg",
+    "sha256": "270a4b5017ec9c717de2a567d9fb7618241c4b97cb2d42e10c0d49656874730e",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530612/cover_image.1688035268.jpg",
+    "sha256": "2fb1cf00abe02a03114fc8705e121bb19c8743039ed8e41f8093c50e6041a2c0",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530641/cover_image.1688035291.jpg",
+    "sha256": "d119b3fcf26a11924d8aeeedaf15300cc37fe915cf2ca10037502fa85650c5cd",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530640/cover_image.1688035319.jpg",
+    "sha256": "0d0675d29a5fb7d9c4982cc2e23052e9741679244f884c219078e0ad78173665",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-019-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530639/cover_image.1688035389.jpg",
+    "sha256": "66b9cc03ca77244a64533744f9d509a792026013621c64ef90664a1aee51d797",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-020-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530950/cover_image.1688035422.jpg",
+    "sha256": "256975995ee249ae43cb2c6fdca04116f84f55246d3d9e9cb3426526a6136768",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-021-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530961/cover_image.1688035468.jpg",
+    "sha256": "9370787ab80a778000e16897188e9b28b6047603d5ab593e8e58abc2479d54e2",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-023-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/573177/cover_image.1591875410.jpg",
+    "sha256": "95418a3cfc460c89788ca005ccfb1398e812a3bbcdbf7135d9e84520cf3be13f",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-024-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/603123/cover_image.1594897174.jpg",
+    "sha256": "4884016de9be1042bfa4a144fbe68a0d345389db7d0d4c70805f4b1b654019b2",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-025-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/626717/cover_image.1606136216.jpg",
+    "sha256": "b6366191d0ff838f791fbf9ff6a6f729f74f8b0a7e523b53010a69f73de6f41f",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-026-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/641218/cover_image.1615926531.jpg",
+    "sha256": "f782ffd6ec1cf08b1614c48210725f2289335c0e1eda0603205921ad4c2b1e01",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-027-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/655790/cover_image.1623615493.jpg",
+    "sha256": "d95fe90b219180a39b7f7547678d26b6247c8f1a0ce91f3df8539726e97c92b4",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-028-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672312/cover_image.1632348322.jpg",
+    "sha256": "517ef238ce466ee704c9fc45c3424a43729a6b4999ac5856ee873ab22d4f9ddc",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-029-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/777333/cover_image.1638783681.jpg",
+    "sha256": "434c445476c392b0dd5df23c8e65dd45c848e5c717fb59d6b95049a4d1de212d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-030-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/794877/cover_image.1648922726.jpg",
+    "sha256": "5bc70c057aa4cfcf7814616d500a0fac0b00b15ac12edd37c96f54e2b7005d0d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-031-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/819136/cover_image.1657880328.jpg",
+    "sha256": "16d40f39b00ebfc1b44a313e31324e0533ae4c81586230bda657f28e3a4af52f",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-032-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/834230/cover_image.1665149610.jpg",
+    "sha256": "76c1030454774ab4814b25d7dff1ac897082c39e82a8b73d3d2c20e0aa3c3573",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-033-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/849588/cover_image.1671805270.jpg",
+    "sha256": "de57eef122b8b2762debb73d0e6a62e32a4d0ad1d6edef4ca501e23134cbf362",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-034-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/860240/cover_image.1680008462.jpg",
+    "sha256": "de59016c4aa4580a60ad59bb4b30961fd3c871ad4ceb2ed679c887cfabfda87d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-035-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/872126/cover_image.1687870747.jpg",
+    "sha256": "6c25229bb4b59d446c553330998506237525951aa607a85ced12be0398ba3e32",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-036-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/893967/cover_image.1696331740.jpg",
+    "sha256": "c315b7ee5a47c25f7de43e3b8c2fec7a4426560ffb8f365a59829c61089aadc8",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-037-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/916957/cover_image.1702566112.jpg",
+    "sha256": "634ba7763d61927205cd15afafee327e277173b067884c26cc052cf80219c1ab",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-038-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/929640/cover_image.1708698941.jpg",
+    "sha256": "8fe4d580ae3b882a5d0e3a1ac21880ba64199544fda3e9f74114061d42cbba3c",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-039-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/941815/cover_image.1714933115.jpg",
+    "sha256": "29f36341d4a8c02a0f66369d602f8f9653e4b4f486c6d5d00ac10cab2c906477",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-040-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/967743/cover_image.1724442562.jpg",
+    "sha256": "6233648a8b9848c06b85cb59c3f716274cc1e4c25f67a0ebe5e11e18969169ef",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-041-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/982110/cover_image.1733998822.jpg",
+    "sha256": "3b3054e671e711053202232842bc4c4f3856ccc5cc28afe8be971fb3049c57e6",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-042-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/993984/cover_image.1742390930.jpg",
+    "sha256": "4f126c164c0a4dbe2a46875b7dcaf0db2e2e2430f6403c0acc90c6ad9f6750e4",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-043-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1006384/cover_image.1748615230.jpg",
+    "sha256": "3fba8ef824bdfeac84a311cd3838fdf8489eb137eff9225c23ca1d9fdf2b079b",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-044-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1010622/cover_image.1757266993.jpg",
+    "sha256": "d2911f3337145b82f5ce4303d11a214bba5ab83f093663f0749f49d95e55d347",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-045-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013551/cover_image.1765973634.jpg",
+    "sha256": "49d10ef6ac1f0bd64ba7b85c224c46b18f89a685cade24ec2627461a828f7455",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-046-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013680/cover_image.1773410405.jpg",
+    "sha256": "ce4696f26824e7cf83725af3bdd4cb32c3d6df554f7c7690698279e19dc5754d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-047-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013839/cover_image.1780907400.jpg",
+    "sha256": "1362e342608aa38123a5b502e423d3ddb3455cc745a8e9e7cdd80fe01a79d080",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-BLEACH_CZ-048-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1014078/cover_image.1787496541.jpg",
+    "sha256": "32b4b1b5a30a7a9ce1188f9c42568ad1ef41c56b55ae18c607bb81abb0b8e920",
+    "status": "not_placed"
+  },
+  {
+    "id": "MANGA-BRUTAL_CZ-003-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/508351640/brutal-1-zpoved-inspektora-z-oddeleni-vrazd-3.jpg",
+    "sha256": "c5dd0036a188882854abd1a8afe2a292a3bfd16053fb3ed2bfd0ddb519cea2d3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BRUTAL_CZ-004-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/508351641/brutal-1-zpoved-inspektora-z-oddeleni-vrazd-4.jpg",
+    "sha256": "1fbc7fc56f1acc57566bbd1a57aebdd993bb9e59e18a9b294e4f1f96c7b8adfe",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-BRUTAL_CZ-005-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/573824327/5-brutal-5-zpoved-detektiva-z-oddeleni-vrazd.jpg",
+    "sha256": "e81176d0fb2bdb2f6ad694672e671b7b9471f940aacfbee7051d29cd3377d66b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DABEL_V_DETAILU_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013793/cover_image.1779118539.jpg",
+    "sha256": "fa03bf5dd30a18e3f182ec93a6332d174ca3d99e282af117dcf12f21ef955014",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530062/cover_image.1688033447.jpg",
+    "sha256": "ce64a786b7ddf84c43216cbe3383ff1beda6e7d4af4465574ced0397d8c080a0",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529852/cover_image.1688033472.jpg",
+    "sha256": "ddde0fbf64e4d52c9c61592184e8b2519409e1180b7b5fb5d60046953e658c01",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529918/cover_image.1688033493.jpg",
+    "sha256": "83c1f670c0fb49fc159e601c684522b10da93f74202dac865a41e713c13b4735",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530003/cover_image.1688033508.jpg",
+    "sha256": "f68f92a61ad148976d9d8b2c235804c2dbbcca8322d0e90bc4965d11b05e2a1f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529994/cover_image.1688033529.jpg",
+    "sha256": "c5c92b9d20ed878791d84426767fb224e1d67671e77324a4dbc0d4b77eae3cda",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529995/cover_image.1688033548.jpg",
+    "sha256": "8507a57fd654a07084451da23465de59accf08b74895fb10018bc9053cecd337",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529996/cover_image.1688033567.jpg",
+    "sha256": "2c1796db2d3b446372ac4820b892fe15e40818ee98c2b91d58bfbc2aa1bd6fb3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530408/cover_image.1688033587.jpg",
+    "sha256": "d0076c72ed1c415d4639d30f1a3b84b256b176f990f358d64bf7f9ab2ba2f210",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530483/cover_image.1688033610.jpg",
+    "sha256": "03c813ca2943bfc207a8d1c7067dd8c22a7d5463a12513c68dc60b0bc2ba5128",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530529/cover_image.1688033665.jpg",
+    "sha256": "aa384b3a5f5dffb42d6a6363674b22a1a868f035bb84d4c293d18319e153fa09",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-DEATH_NOTE_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530611/cover_image.1688033690.jpg",
+    "sha256": "f805ed274d3d075f534e9ed5f40d25dd5891e6c804f5bb1692134cb64403cccd",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531665/FMA02_cover%20front_RGB.jpg",
+    "sha256": "47e6ba140df768523c88b55e57b8767ada7f02616882d15b97d0e52ccec8fd56",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531685/FMA03_cover%20front_RGB.jpg",
+    "sha256": "88617a6f12d952c4777b480cc6dace46f8564b465190c2ea166a04e7e1e9d375",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531700/FMA04_cover%20front_RGB.jpg",
+    "sha256": "c4535b9dbe8dc2dcf6bb2ebbbdad4a13cbaf8f1a3a433167e8a6e4597bde7a9e",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531712/pcs_0-1535544390.jpg",
+    "sha256": "995ddfa8c275c3c9c8e6741810a90f19b398e66dcd99eec012f84f49e40cd0cc",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532075/FMA06_cover%20front_RGB.jpg",
+    "sha256": "1b950fe0abf97e2e44f2a74fc938aaa3014fcf6d3d7f70f121a15fb9bec3a062",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532124/FMA07_cover%20front_RGB_lowres.jpg",
+    "sha256": "a6754b1bb6c5af1ca7ea06fcc04ac6bc9b5f1839c4081868dd47dfd112c51957",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532155/FMA08_cover%20front_RGB_lowres.jpg",
+    "sha256": "69dd482c1197772514fc09e9f4f76a86d68fb919825dbffa138f083ed2541a1c",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532199/cover_image.1573126189.jpg",
+    "sha256": "911bc60f849c89a10b6b2f094fb360635083a3de2a8cff8bdbbd38b979b0ffbf",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/571714/cover_image.1581406300.jpg",
+    "sha256": "2b8958b576e4379bce4e4c2cc87348c1d6e8df2737c45097a329f6c5497f42f4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/571715/cover_image.1576162772.jpg",
+    "sha256": "0f2f15b2e3be756d93fe3654874dfa8d4eabe403bcfe246f0b01b59fed806d9b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/603134/cover_image.1594901856.jpg",
+    "sha256": "3decd0c60f1ae921d3c27a7a1a4322b447e51175e7dd433ff52fffd57d0eb91f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/629073/cover_image.1607431066.jpg",
+    "sha256": "c9bf2cff7b4f21ed950e4284d4fdabe194f86fb66a6a5a8c16ac7f94fa3383f4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/641219/cover_image.1615926692.jpg",
+    "sha256": "636e6a149361924c441ede1bb671d1e502f9b7036d1f2aac2cd02e0eb11dfca5",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/656137/cover_image.1623834133.jpg",
+    "sha256": "a03a41e8708fb7607bee25f350858a39b77f9816dcc399ad41d93f537031c64e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672313/cover_image.1632348539.jpg",
+    "sha256": "9418503470f53d051cc5348eb885c8d490229f729e2e58aa8724a7ebb9f8e8d9",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/782870/cover_image.1641767883.jpg",
+    "sha256": "50033ef7658dc167641685e8c336c26205040fd972ce40e312fb24536a52790a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/798985/cover_image.1650876548.jpg",
+    "sha256": "472acdf33ef2e1dad3934e549537adc6ea97b40fa0f8b81d23a1f486da8210fe",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-019-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/819737/cover_image.1658311388.jpg",
+    "sha256": "b9557b1fca6d0e95b394b7cb1c3bf370118ab923fc5ea3f9a033b982dd1623d3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-020-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/836148/cover_image.1666094575.jpg",
+    "sha256": "2ad2af8cf56f0c83ec0aa1b28d9e28d7f1a3f35d92a6980662cbcb42e1b831ba",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-021-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/852578/cover_image.1674042903.jpg",
+    "sha256": "0ab590954355179bd5138a97a04e7a8c696f667037740aa618ade6db421275f8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-022-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/862466/cover_image.1681482113.jpg",
+    "sha256": "0112c99f89ac17b0cdffc7dbb90b580503a1253b3d4843a3c9d053c9979b1825",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-023-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/877576/cover_image.1690297708.jpg",
+    "sha256": "35dd67f20371699dad48609531f8f22258c8f3dfddbf8df9f92bbe8772b27e27",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-024-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/898855/cover_image.1697828263.jpg",
+    "sha256": "440effe8d5a14476488d886a9f9980db9c7dbac0921ccce6a270f6771db785ec",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-025-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/917981/cover_image.1702639378.jpg",
+    "sha256": "a70247b01ab59b221381e0cfe9826767074ec7f1b8ee67349fe1522cd5cb7334",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-026-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/932689/cover_image.1710749651.jpg",
+    "sha256": "abdb5ed4f4944fb8ed7ec659dcfdf0fce0030dc407a5cbe2ee78dc7ce6628ad7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-FULLMETAL_ALCHEMIST_CZ-027-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/945411/cover_image.1716045462.jpg",
+    "sha256": "2113b8380dcb9580164af84db5efa3a9dfa885c593fabe6e56f0651be3b2e53e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAGURABACHI_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1011218/cover_image.1757921343.jpg",
+    "sha256": "72b36acdb93c3c47426f76b0151b62a1a94934d960a0d2e2fb8bdafc27530134",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAGURABACHI_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013600/cover_image.1769433921.jpg",
+    "sha256": "c8544ca018055aa7e8ee50cdaa95c7b5fe39e7a2403466fb6db698c22a1815fc",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAGURABACHI_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013818/cover_image.1780326781.jpg",
+    "sha256": "294081987534be9cd6ff8a1510a9011e022e857417547392b8a85b9fa6acedfe",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAGURABACHI_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1014058/cover_image.1787325032.jpg",
+    "sha256": "fa5842a62824c60068e355a2fc1219dea0ee8229e81b013ac13f30e9467126e4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/895501/cover_image.1696598042.jpg",
+    "sha256": "5c3190bcd2d57dc7fcffdb551776c5ba15c0b5920b66c28aec5de9e07a66d90f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/917974/cover_image.1702635857.jpg",
+    "sha256": "de70e2afd26e6fced77740429bfe7c17eae1971112c85bf9ba44a94aa7b26a07",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/932536/cover_image.1712836270.jpg",
+    "sha256": "a9feac062ea6f2407ba63df4fe7b1af1eaf37aa2af819d58754d5537cd5addd6",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/945404/cover_image.1719581625.jpg",
+    "sha256": "ecee0ebcf9684e24c607d9f4259d615be85a7923d4a9e4fe3cb19b8871b55230",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/968874/cover_image.1729671638.jpg",
+    "sha256": "8947feb2cd773fcc37865444806deab3307e87aa06553538c544788df4ea778a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/983038/cover_image.1736584122.jpg",
+    "sha256": "157988cfdd97c4ecd9ffa1561ba05279081977f769d78817be22d27e2968ab55",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/994066/cover_image.1742573986.jpg",
+    "sha256": "40a979f093bdb9ca14ccc09de8474eebe9d8d103123017dbefd97a9a1eb47369",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1006778/cover_image.1749547228.jpg",
+    "sha256": "2e1dd90581e06503ac4b75abcf3361be0bbb5512005d242e44d2f80f10f844fa",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1011219/cover_image.1757921410.jpg",
+    "sha256": "edb17fd04ff376ca80e19c3a49008e34ff957e92bd551165b6da0f4aff6847ff",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013565/cover_image.1766404582.jpg",
+    "sha256": "c6e7f5dcb8164a5c14f3d1a61463fb18adbc8a68d8d77400b32ce0efe08e9d09",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013712/cover_image.1775654472.jpg",
+    "sha256": "035348bd38ca5c49f80bd797f2c3e392bd93a7550abc2bb46810ec052319a2d2",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013851/cover_image.1781099756.jpg",
+    "sha256": "ec3ee6c8e8b8b3c0b44db4bf8eaec2c7de3af4e083a308f2e717804428a29762",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-KAIDZU_8_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1014265/cover_image.1789138268.jpg",
+    "sha256": "2be88fcc0b7dff822ca3727bf98562b989f49099ee23249f244263ad7a02711a",
+    "status": "not_placed"
+  },
+  {
+    "id": "MANGA-KRAL_DEVELOPERU_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013561/cover_image.1766404400.jpg",
+    "sha256": "60a40f5f1f4d1f88f8431a190f6c23f5df8cc676db83fbc4432105e445f9d409",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-KRAL_DEVELOPERU_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013771/cover_image.1778766647.jpg",
+    "sha256": "90fcd80675ea985a0460cd2f8107ce71fb59bc2cadccc29887315118f72eb025",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-KRAL_DEVELOPERU_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1014055/cover_image.1787324729.jpg",
+    "sha256": "96f3fa97f5faaf365c55d2028f647e11c20c56b939304a2ca8e7cfa00d4460cb",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-002-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/528805109/muz-v-domacnosti-2-obalka.jpg",
+    "sha256": "1a6b461ccd8b33680fe3774118d7bae716c03c9c45f0e04350db9c70c005e33e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-003-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/528805115/muz-v-domacnosti-3-obalka.jpg",
+    "sha256": "007db2706262340fcb65b55eb01e3932af41a15d42c121b8c6ae95f9c2f120a9",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-004-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/528805119/muz-v-domacnosti-4-obalka.jpg",
+    "sha256": "23485e2b3189765de572f1b88bc4d1244b3e3aad826e2a569ca395c760c77a05",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-005-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/528805126/muz-v-domacnosti-5-obalka.jpg",
+    "sha256": "2d458446763dd58fadd89cc5b679a233e159912f126522ef6d737029e5191d5d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-006-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/619381181/muz-v-domacnosti-6-6628.jpg",
+    "sha256": "2a41ba3717ff943c94e5a1c201545351c7a03144656a670106fe1c3902fb768e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-007-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/641436872/muz-v-domacnosti-7-7101.jpg",
+    "sha256": "098efd832c9c5b3e379c962b7bb2e5294ef2a4487d859a740e9fd9e75726bf7e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-008-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/679472719/muz-v-domacnosti-8.jpg",
+    "sha256": "39c27ef0a49e1612446ab05fb45ef3edbfd6509a102b06082b7ea2517537b391",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MUZ_V_DOMACNOSTI_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/971965/cover_image.1726742170.jpg",
+    "sha256": "d83044769137aba0eedaeef85a60456c08cb9a0ab387122795d9d92fa645772c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MY_HERO_ACADEMIA_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/562561/cover_image.1572366756.jpg",
+    "sha256": "1743cb750adcb89efc90f910f56922f2b8bf58800c9a77ab131fe75d8300bb16",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-MY_HERO_ACADEMIA_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/563960/cover_image.1573141647.jpg",
+    "sha256": "3d03de15660da5f0f53f410cdd172d60d8297ac1da79bfb7bb22430c731f3ee7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529733/cover_image.1688028252.jpg",
+    "sha256": "4f3508cd83eb01cfcf26ab2e911d2762f813dff4d725cc94387625a9feb3404b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529751/cover_image.1688028677.jpg",
+    "sha256": "364b0f7c8caae09b14db5e20052a9a25c8df30aeb3800a9ce95d662fcae582f7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529793/cover_image.1688031433.jpg",
+    "sha256": "54a4b4fcb6c4d9bfbe67d76e54a4f502f4e875e16d153e00dcfb96fa6830c813",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529815/cover_image.1688031553.jpg",
+    "sha256": "231d19416d0b77c600b1f37ef5b7c7275f0b9748b2a4aaa64c4bc554b1f5e13f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529855/cover_image.1688031576.jpg",
+    "sha256": "5359f265eee58472b4a76e872b9bf00abc30eedd623c9d3189c76edd19f9e324",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529898/cover_image.1688031615.jpg",
+    "sha256": "7e49c0433f2f23fb389241c43ca74831ee9743506e175597fa00cc120329e669",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529950/cover_image.1688031636.jpg",
+    "sha256": "5f56555af836797c8f4d714a6f94557b68d084c0850ae6ab41bcacd8d3fdd04e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529982/cover_image.1688031694.jpg",
+    "sha256": "fdb389e40fa52628c0d4debfe96659ea8f7c7dc22d3749dfcf32ed68417c2d79",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529997/cover_image.1688031718.jpg",
+    "sha256": "bb7204f449dce3be5b5ac5065bd760a7a3f925914d921d854d2ef7abd7c67de3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/529998/cover_image.1688031805.jpg",
+    "sha256": "2c77cf3db94e622e92e066a7458b446ec7f6b043f76c9e904f0fbc65245748ab",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530117/cover_image.1688031821.jpg",
+    "sha256": "08f28b00aef2a443807da8bd7583acefd307625a46f5fff729f751df8fee1390",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530237/cover_image.1688031841.jpg",
+    "sha256": "ddff9719b24d3e2468abc3f67c5b80f07c35636562f25164372bd2d350c33827",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530277/cover_image.1688031894.jpg",
+    "sha256": "a656aeb2dc7b88d83cc8d801ef1caed2ee4a752a406f35f1f19012befe9b4df9",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530334/cover_image.1688031949.jpg",
+    "sha256": "f970a38a2b5481f071104566387d32f2f4f8be06573efd5512c38bb3ce8e375e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530372/cover_image.1688032013.jpg",
+    "sha256": "06513a82922372a3145b93111622829cf7ff21c1e49c4f2028d49d21ee7ea0c4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530409/cover_image.1688032121.jpg",
+    "sha256": "8d73903ced98cb1186bdd869737cddbad924e569c0575eb0826942eaf7b75fe1",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530463/cover_image.1688032145.jpg",
+    "sha256": "b17db8019d1940f808ccc5afa0d6d0581515bfb595a106a4ec827f146a5594f5",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530481/cover_image.1688032175.jpg",
+    "sha256": "9283077243693e32df0dbf0f3525e3acff7ae61de30f599437663d2a2c4d6632",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-019-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530534/cover_image.1688032347.jpg",
+    "sha256": "7e6e4ac7abd73e5a08ce54996a2e8781a058941a9319bf81f7db1f4acf667ce6",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-020-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530567/cover_image.1688032378.jpg",
+    "sha256": "f2fbe57e962d33f732ef752eddf2422a7bf03d452cae968303af91f1fcda50a7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-021-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530652/cover_image.1688032450.jpg",
+    "sha256": "02ac02be118ef9ee2e75ac301d2d4b006b70758d2090d5671f702c80134c0ef8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-022-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530653/cover_image.1688032539.jpg",
+    "sha256": "425160c46ad71d88c46c24b033628a96f527eb8759362c2e6e5bf04f2b2a3b8e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-023-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530654/cover_image.1688032613.jpg",
+    "sha256": "13817d4cbdf3a12d5236c10f0b071442940d551c033ae0162507b9d1abfd822a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-024-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530655/cover_image.1688032714.jpg",
+    "sha256": "5b884bda7738c37da3083c972f411ae901a8210044e91f7b61f3f0fb50e63150",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-025-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530656/cover_image.1688032689.jpg",
+    "sha256": "f6e71cf89aa25e5fe5839c08c6404b08559c235559484921e2907825eaa29958",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-026-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530923/Naruto26_cover_CZ.jpg",
+    "sha256": "63b2168a020cacacdbe8349a6f281e09ac2ce680b4c6755095fc82ed8f9baa42",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-027-001",
+    "source": "https://content-core.grandit.cz/content/530953/naruto27.jpg",
+    "sha256": "aa854d00d28d9ca631b7d43a99d1a932e9523a45d5f8125be4c5eb0270ac3be6",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-028-001",
+    "source": "https://content-core.grandit.cz/content/530967/naruto28.jpg",
+    "sha256": "945baff9c8b4d44561782523e2dffa14b8a763a471f6d2857915ff8d3fd4f409",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-029-001",
+    "source": "https://content-core.grandit.cz/content/531010/kakasi.jpg",
+    "sha256": "e7169de244a9dd3758801875f3517a1228a3066b4d60267fd18e16844c9fa184",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-030-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531020/pcs_0-1461925146.jpg",
+    "sha256": "7c75607bf639ea3374cbf950c86f056ddd9468b8aeb4d11e399ef6c79c2681e0",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-031-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531254/31_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "57fdb3c02c9905dee67c4271facb720c5503969f9cc03a001a093d51890cede0",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-032-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531263/pcs_0-1488980571.jpg",
+    "sha256": "30b1889a399df808496714f7bf79f1a594b1f2284f35e319f6769556184218c5",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-033-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531279/pcs_0-1495203659.jpg",
+    "sha256": "b651014579b5bff9aa291a8c15f50f51372ffd20f2955778f958421306e2ab95",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-034-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531286/pcs_0-1502200006%20(1).jpg",
+    "sha256": "97a24933f67e66e65d41f947eb6b8dabf4e632bfd7385d8e6e3e13f91a17b372",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-035-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531294/N35_obalka_low.jpg",
+    "sha256": "4bee8188d302780f1d19f5d0500a23e122377c6fc96581e3376d61e16c556882",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-036-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531605/N36_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "b85a4d690900d5a53f4d990b417cbec15cfcea7223001c04adffacb0d307076a",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-037-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531618/N37_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "2a715dd1612915e98508b6dd4878c614a0ded9f6bb547da42c26064857b96bc3",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-038-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531634/N38_ob%C3%A1lka_front_low.jpg",
+    "sha256": "21566e8bdef5445581934c72a07d11e7f782f22707c0aa2913fcb93c48f38f8b",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-039-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531645/N39_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "a0d9466bbe5ecdac05f96ed37dd2d4178b05a40be3ad1ebaaa1a06d90a4095a9",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-040-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531658/N40_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "3299be705a8983ffbce5339e1219297d4f6a953e82233f4283a31b0d4f0af857",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-041-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532072/p%C5%99edn%C3%AD%20strana%20ob%C3%A1lky%20RGB.jpg",
+    "sha256": "d98b14c48904c0f4ae2093dd25aa985a0a4bb13be1c1a770d78278a7b8539341",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-042-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532098/N42_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "61375f80f55137c587883a440c96035f336d4765f4ca1baa931156281e19f876",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-043-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532139/N43_ob%C3%A1lka_front_RGB_72DPI_600.jpg",
+    "sha256": "6b808a26b481b6ed55e9d41c9f9852ff9bfa26df329fd9f9260f44a25b525bc9",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-044-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532170/Naruto44_cover_low.jpg",
+    "sha256": "416b8dea916bf46a1eefd754771e67095b7f36fe7a008d49fece2631a322440c",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-045-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532200/cover_image.1572370285.jpg",
+    "sha256": "18b6cdb403ddac60a7a097a08f90930a09e579bc69424d756b864860c2d21f9f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-046-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/570842/cover_image.1581407418.jpg",
+    "sha256": "0c057819509b7dec3c948414a90083199e444a92a4ccb4a6302cf15423947cd2",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-047-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/570860/cover_image.1593089862.jpg",
+    "sha256": "d04ad5d92980ba3d4a0da0f008c617b1d409d487c50042608de5ccb2bec5079b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-048-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/570863/cover_image.1587985861.jpg",
+    "sha256": "01014a46fe4150f9f7278a862c6f2183e9faeadf2de3166dddac5e18a8d2670b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-049-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/626712/cover_image.1606131768.jpg",
+    "sha256": "dc5ab22da42c003ef1090f804102e09335f648fa2367b710d3ac8ced3321d8b7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-050-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/641223/cover_image.1615927649.jpg",
+    "sha256": "bf4ad3d387fbd644e236ca87ecbe10bf619bdee231362e12e7e31ea589155bb1",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-051-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/655787/cover_image.1623614952.jpg",
+    "sha256": "2c5e696510d0c4a8daf17e1ec6769113cac189c4c1ef533355d48304c7e2711e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-052-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/655788/cover_image.1623615103.jpg",
+    "sha256": "fbc4e8e4b10b42077926e70a3884312aaf93e489dd49ca50bef489c97ed35114",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-053-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672543/cover_image.1632495229.jpg",
+    "sha256": "38628caff4b2adb5722420ae8a88c7ee57f85aa85322ea29fd7317ab703e6c39",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-054-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/782871/cover_image.1641768011.jpg",
+    "sha256": "95fd044a6b4304dddc514f5f83c8bdd60357aab29b7e149f7d179e58e81606f8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-055-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/794878/cover_image.1648922881.jpg",
+    "sha256": "8b5c50dcd58c6c13a69a13039fe158667f4e1957d1236c8e477cfc3a0a1b274f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-056-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/823971/cover_image.1661020839.jpg",
+    "sha256": "9d146a1b229d1bf43bd636a5060e864b242d545780bad38f846b20ca76468f7c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-057-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/836151/cover_image.1666095461.jpg",
+    "sha256": "92e0049073f57a539f24036f90e98f5315d67c3da355d2b0915812aaf86b0449",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-058-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/852579/cover_image.1674043057.jpg",
+    "sha256": "a097e0994321f0d2f1274d3d0ca247fda596fa02a05eeb8f1d198f6631d6b0f3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-059-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/860241/cover_image.1680008571.jpg",
+    "sha256": "6a71166a6572d2192a6af954a54c6ec2a78e8469694fd35451c026781a5dab29",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-060-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/864814/cover_image.1682428971.jpg",
+    "sha256": "ca9ba3649f115375ebd3fa05ea1d9914281de1df89b5dda940c2a38e23056709",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-061-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/879866/cover_image.1692711762.jpg",
+    "sha256": "648c176052db783a8823e1c2126b026915ceb3bd9c808009470a5e1353e2f80f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-062-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/898858/cover_image.1697829754.jpg",
+    "sha256": "1f2abd21c36a871993e26f8332812bdd6842c74ab4778a5b35c2a7a0b910ed19",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-063-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/917982/cover_image.1702639480.jpg",
+    "sha256": "1c439d73f0f8067cc6924ef567da909f591209acbdcc002347e3f458d096c56a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-064-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/929639/cover_image.1708698691.jpg",
+    "sha256": "0dd94e8a64229b0f293163d795971eff64626bf3604015b8899c0413d86ec11d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-065-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/939162/cover_image.1713545606.jpg",
+    "sha256": "ace839e659cee76445112bc117d63db67dda486f3d2670e47b31aac8736bbed0",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-066-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/961538/cover_image.1723217020.jpg",
+    "sha256": "39987e5d9a5eb4692efcfb42f0ece1ddb0c8c3a52dd0c792bf1fda91d8a464b9",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-067-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/983051/cover_image.1736589895.jpg",
+    "sha256": "082d87d12d76e3ac62fcab9bb2b5355a78587c4d6bf4ca246728c9c961e540fb",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-068-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/993979/cover_image.1742388872.jpg",
+    "sha256": "e50a0ac7443074e1ecc7c52d00ac2412acd6445e5ef7a5170694e4a8b6c523f5",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-069-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1005128/cover_image.1746520919.jpg",
+    "sha256": "ab7cfaaf0464985f7c6861c54497f26b5c249b69d8512cf380d570e25c09a430",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-070-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1011641/cover_image.1758389952.jpg",
+    "sha256": "1ed324a06ab88e1e0e5202dcd1d54cc11c59e7f34d48d4f1184be323ed2ee3c3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-071-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013625/cover_image.1770196509.jpg",
+    "sha256": "61e38c051838d21853bbd7716831f1c555fd50fc489e1708937e21d8e5f9cc89",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-NARUTO_CZ-072-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013780/cover_image.1778769076.jpg",
+    "sha256": "e283d076f2d2661a44c37494af99585e19aef63b1f8bfb4d813b6abc26d0578c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/933685/cover_image.1711131105.jpg",
+    "sha256": "4bcb71b604e7c643dc6ebff249b89dbadd62bd90b4278aab59aeb5762ff64c10",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/937689/cover_image.1712938382.jpg",
+    "sha256": "4ef167a2f1a6cd6febf5dbe105cdabf1fb485032d5dd01f63a05a407defb1328",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/941817/cover_image.1718378964.jpg",
+    "sha256": "318fa87569b994c2dbfe323a0fd1ce07b0a31816f52aae349ffe566df0ebd5a5",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/959214/cover_image.1721337296.jpg",
+    "sha256": "f2a4879cc7a38de0b9b16a7c6ae4904a8cd1ee234ff9dc4939ca32588746d00f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/977681/cover_image.1728656823.jpg",
+    "sha256": "6d15052b7c372db58cedc3decb24ceb7d224b6aaf5cbd6b7ca11ca8561ffad6e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/982107/cover_image.1733998039.jpg",
+    "sha256": "1a2368ffb17c2b40204977df7b728183c19c535a6c9a98fa92851f2c5eb89d52",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/983057/cover_image.1736596307.jpg",
+    "sha256": "541ae4ec8d45018bdf13b63fa6b0021b679a3cfc3f57f358e558049c0e43aa14",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/993990/cover_image.1742395137.jpg",
+    "sha256": "a56aa646d9c5d2e2e9a1ff03422d1cd21cd581f245283aa28c6e318189c67d50",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1005129/cover_image.1746520990.jpg",
+    "sha256": "4a5b0c8ecbd86ed790f9bb6a2d85f57beaa7fc6203b8f540f9068cf9e70139c4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1007136/cover_image.1750068044.jpg",
+    "sha256": "0a5892501e861a26309dd876e0e0e70f5a9f94c18b3db629dcb491bbb9626fa1",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1009747/cover_image.1755282926.jpg",
+    "sha256": "a1810db197264a49a216ac31683b2a00ebdb6c4bd09e5a903afbc03d4f039e7a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1011642/cover_image.1758390021.jpg",
+    "sha256": "2633a351880db95472248fdf48cac7f457b08bc575036e19d0f41483b4afba4a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013549/cover_image.1765973267.jpg",
+    "sha256": "d5b7bd4c5d5cc80eb4e6a1e5d1c6a041ed1626dc69d7a9c425e95eb4240bd0a8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013609/cover_image.1769435004.jpg",
+    "sha256": "c9518ccde9bfa53ee1747d4f8ec37974233d7f81c6e1c61e585b56d9616db4aa",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013713/cover_image.1775654560.jpg",
+    "sha256": "74627de327980e7d040abd12671eb4415ec90426d94d8c08a4d5e5dee7087aa2",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013822/cover_image.1780327159.jpg",
+    "sha256": "77b65db6517dadcac7e3c445008f2dec6d9ce9448ea6332aefa595fe9e317f19",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013893/cover_image.1783947401.jpg",
+    "sha256": "393ef0457d875863a37db2095acbe9848bb28427f07f145915e8d5994d8b29b3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PIECE_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1014269/cover_image.1789138605.jpg",
+    "sha256": "29504cfbc1975b427664eeb5e2f3addd59862da144bc31c9c37e1c316fcbf949",
+    "status": "not_placed"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672546/cover_image.1632497959.jpg",
+    "sha256": "a571782962f548034cb8216e2270d5676ef2ecfb485e7d96c8b3857a7579dfc6",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/782874/cover_image.1641768435.jpg",
+    "sha256": "a06b0747997d18b0f570da5f4967fc962feea20113d7e654137455169679ce46",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/798989/cover_image.1650878220.jpg",
+    "sha256": "d664b36a576214c3aaa6a6dc7e7aeb1ce93e631c346450cee4ba9af19bc6992b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/822541/cover_image.1659957177.jpg",
+    "sha256": "cdd8041f6520ed39d1fff5f6a8af85fc269d8269c965a53196d6c1966128e964",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/836153/cover_image.1666095913.jpg",
+    "sha256": "19a8e7ac46d371f2dc977ea319870b236a368c0bd353708e1706d16abbc5d07b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/853693/cover_image.1674825693.jpg",
+    "sha256": "cd92fa511b722b3fad2b292360a0f7982f0880f07e2f4989b30e5f8bf0a5982f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/863147/cover_image.1681827618.jpg",
+    "sha256": "5fb7eb7e16f96c6212a039338ebbff1f94c43c8eca092da87d36883d2694dbfd",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/879516/cover_image.1692098123.jpg",
+    "sha256": "d5b829b024ce46fa743afe1928ec66833b0e9bea2f237632792a1ef22e9b8f48",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/902288/cover_image.1699268093.jpg",
+    "sha256": "b006a680fe4fde8d5625a6f0722cdf88e1fd857091949ea9552f48152b736cb7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/919495/cover_image.1702998456.jpg",
+    "sha256": "4806367a37dcbaf3822e82df91645cd56b40b8db3379fe5f8abb86eb334841f7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ONE_PUNCH_MAN_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/936068/cover_image.1712332895.jpg",
+    "sha256": "9b6c375cd2af4f7a8e6c195d40a73715ddcca3e9c5c879d36dfcbf98f3e057bf",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-POISON_CITY_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013790/cover_image.1779117237.jpg",
+    "sha256": "bf8632b3a78a8dfc633274176c37425c93dfbf87cbb5821ae4b79225fe88b8a0",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-PSYCHO_PASS_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/850335/cover_image.1672742054.jpg",
+    "sha256": "824f659be8aa45e770fe812d183e0b6431823a121804b836c75267dbb172a8f3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-PSYCHO_PASS_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/850336/cover_image.1672742129.jpg",
+    "sha256": "e101aeae88d5c210ec74e977b4fa1be445948d7bdb8d27686736533ecc5cb63a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-PSYCHO_PASS_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/855531/cover_image.1676645048.jpg",
+    "sha256": "5a439e80be9df0a51dbd866b66ebba03123cfa5e33eef5e2e08563b382018601",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-PSYCHO_PASS_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/858628/cover_image.1678372405.jpg",
+    "sha256": "9ef9e4671ea848096340b0c4b67b28d625429f2951d631123e6e79bd1faac1e8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-PSYCHO_PASS_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/861574/cover_image.1680777875.jpg",
+    "sha256": "3f220f7d53d69c96e27831291cfd28288a3db99ff9098135397a640a5248fa7c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-PSYCHO_PASS_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/866925/cover_image.1683722578.jpg",
+    "sha256": "b2dfeb2f79ca8bd4c498e6f6c9eebc9622335512a485f549880c71a3eae06f57",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-SEXUALNI_VYCHOVA_CZ-001-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/619381162/sex-ed-1-obalka-sexualni-vychova-na-120-1.jpg",
+    "sha256": "9b0904393d1c7c83c6a0f3e8bce7b11866d121f74720e1ab0818d80e756ef4bb",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-SEXUALNI_VYCHOVA_CZ-002-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/s/sexualni-vychova-na-120-2-9788027742035.jpg",
+    "sha256": "64ab572dcfe553ef5790564db4eb817555610974edd72261e39e894a0a1a4f9e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-SEXUALNI_VYCHOVA_CZ-003-001",
+    "source": "https://www.knihydobrovsky.cz/thumbs/og-image/mod_eshop/produkty/619381161/sex-ed-3-obalka-sexualni-vychova-na-120-3.jpg",
+    "sha256": "3077e37d22a11b0e039ca6977232da9347b5e8d927f0369575f286794d751a7f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531179/pcs_0-1476185648.jpg",
+    "sha256": "9f03b4ecfccc98512ebbdaafab824e28b3d019b474a28830115b7c1241ad2b08",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531255/TOKIJSKY%20GHUL%2003_OBAL_L.jpg",
+    "sha256": "c19722f2306ee1524630646303cae4e09015c5be3a0fb0e26806c9745d025138",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531274/pcs_0-1490690104.jpg",
+    "sha256": "f773af745dc3fcc8fa2028f48eecb58af56fb6f6a1f3a3c166b4e766e3212f7e",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531282/pcs_0-1495204061.jpg",
+    "sha256": "f0f412277f5179c0a175e446afaca0f32461b8405f649fd99f22df63fbcbac6d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531297/pcs_0-1495204089.jpg",
+    "sha256": "af861a65e2a3f32b1dbc81dafbca97e5503b430e52887496cfc56d28670375b9",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531587/TOKIJSKY%20GHUL%2007_OBALKA_L.jpg",
+    "sha256": "48d1ecfcdf4e48c9a6ea700e49339de3ac0f6380a515c5e9039db6b15b8fb216",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531664/pcs_0-1515156333.jpg",
+    "sha256": "fc093fcd81bb14e5ccab4866a549358a3307f266f3c7b3033a3afd97a046ea7d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531675/TOKIJSKY%20GHUL%2009_OBALKA_L.jpg",
+    "sha256": "5e8b39287b4ec7f31e9b6752ec4fbfbdfdcae1e6a6b40881e2a3bb8281b71c24",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531687/TOKIJSKY%20GHUL%2010_OBALKA_L.jpg",
+    "sha256": "f2a0695a3cbbf1fdf57df5369344e97ffbca4ff983d13e4bce0ada836945bb72",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531702/TOKIJSKY%20GHUL%2011_OBALKA_L.jpg",
+    "sha256": "e2eed83fcf33984134a57dc33c00cbb39c04c8385bb7114152bf056e2285423d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531709/TOKIJSKY%20GHUL_12_OBALKA.jpg",
+    "sha256": "758c54c232181e43da41cdd315746f98acad125891cd2e52c57019f283e57c2c",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532068/TOKIJSKY%20GHUL_13_OBALKA.jpg",
+    "sha256": "ca5da94bca1ff651e4c248933ccc0b30fb436b67b1fb54169986c511fcc47279",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532093/TOKIJSKY%20GHUL_14_OBALKA.jpg",
+    "sha256": "71baf75c0f26358a9e6b27e681a8aac166ac0205f09402b7066aa83c56b5dde9",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_RE_CZ-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532130/TG_re%2001_OBALKA.jpg",
+    "sha256": "c768af0018ea6a95826f91c15c24ee9fa7a10412eb2fc99721f8a4f6b8c86f40",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_RE_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532167/TG_re%2002_OBAL_L.jpg",
+    "sha256": "f31a34e348d887207c537dafb1be7c6513029e14297545a796ee568e790dd791",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_RE_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532197/cover_image.1573569578.jpg",
+    "sha256": "0150e5e7a11f8a9fd772725842b965b9e9a206991efe9e882a5879a2bbf1aa36",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-TOKIJSKY_GHUL_RE_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/571711/cover_image.1581407526.jpg",
+    "sha256": "ea4eeb14fedb840fcf5a82d1773df505d47ebbbe39b6d4bfccf7eaf03c6ad51d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530607/cover_image.1689847763.jpg",
+    "sha256": "babffe80be802df9078288b1851a23e49a970ca478ecb6aa3ce7716b30b6ad72",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530648/cover_image.1689847817.jpg",
+    "sha256": "db722789ffde17827d042f848dae9202b95573a48894c8b37f44408b819c92bc",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530649/cover_image.1689847930.jpg",
+    "sha256": "036983931630c041ba4ec8d261a59761e9908c14f1644159538423f23fd22ffd",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530650/cover_image.1689847971.jpg",
+    "sha256": "6d7b09b167474d81869140e99f73497f2ff50916ec46fee5e166e20f0e7cc2e9",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530651/cover_image.1689848113.jpg",
+    "sha256": "0c87296f87be8df216978078681d760bd54aac5aaa958c6a4255a83198966ef3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530942/cover_image.1689848157.jpg",
+    "sha256": "d852cd7f169e40b18c785c846eb7d6c7c5e08f874071264dc8b1a3abf3e1db13",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/530969/cover_image.1689848198.jpg",
+    "sha256": "a4ad63c87ed9deab49717fa3c166d59971b2908e547d08351eff5ab6b4442a93",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531013/cover_image.1689848255.jpg",
+    "sha256": "42b8b7e2551ff11dd77239d51018a431e2bb53c69e5721c559d448f177896204",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531251/cover_image.1689848301.jpg",
+    "sha256": "e53a9e58d5f1a29270499e0797d3039420112c7ced32f65ef2527b5202f26751",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531266/pcs_0-1490259495.jpg",
+    "sha256": "cf846440738953ded1cf4fa7554de04e14c46f5ce578366a8205ca4fb98b611e",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531280/pcs_0-1495203928.jpg",
+    "sha256": "c4a49c489ab3f33d615f28ce8d4e9d819097005bbd91ce9f0fe668983184defb",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531292/pcs_0-1508859242.jpg",
+    "sha256": "8ac5eb51a2085ab6f278ffa9debd0490b70059b01749dffa6ff8f785fd948452",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531663/utok_titanu14_obal.jpg",
+    "sha256": "60ae5a7539b66db2b4bc17dfc909c7618f9fb73863aa93d32240b87a18cb9fd9",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531677/utok_titanu15_obal.jpg",
+    "sha256": "9a0ab4b9360850bfd0b8a6c3c300d137b38a3ad7a85bfc001230bcfc3c7a6e25",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531695/utok_titanu16_obal_face_low.jpg",
+    "sha256": "8350b58c1ac63cc048e6625f79c275df6c9a7f4c78ce97f21f40f2eaa9070751",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/531707/pcs_0-1535543666.jpg",
+    "sha256": "b24edbe395f3e9459e6e1e42929df161c71ea30b757c5b47773835c0eff5d2ea",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532065/utok_titanu18_obal_facelow.jpg",
+    "sha256": "c981cb80766ed22a67d727ffab1c6388c0c43af0502aa7a24075577d40dad02f",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-019-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532108/utok_titanu19_obal_facelow.jpg",
+    "sha256": "9cc65ebc9d15222185adc14a27e1f670e5d782d6a5c5d1d50d9a521d83d44e73",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-020-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532148/utok_titanu20_obal_facelow.jpg",
+    "sha256": "383dc3188d57d625fd53c3a766828bc0d24349f5b175f61a6f34d6510eaaa9fb",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-021-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/532188/cover_image.1572368591.jpg",
+    "sha256": "e518526d0e74941a1b9fe826c40a7084c3cec35b14b6ccdc8f55160ea11ca33b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-022-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/570837/cover_image.1575981813.jpg",
+    "sha256": "21fc8bfdb9745024c12830b02258d5219042184351155590d156047c168ff8eb",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-023-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/570838/cover_image.1594296352.jpg",
+    "sha256": "6b0a0fea30654231e2536de8117aebef6697a6d93438fef0ba47ddda733f1851",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-024-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/603139/cover_image.1601908050.jpg",
+    "sha256": "e29160da7b8967d51dc06e84fae6ea863f2f4183176bd53a821508ba09e1852a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-025-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/626715/cover_image.1607434372.jpg",
+    "sha256": "542221468f7be4e9fd8f289709b41e8403cb238506480fd1b7f566ef646f7a83",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-026-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/641383/cover_image.1616050517.jpg",
+    "sha256": "c26887458d5b7d4b88830f69df86d301a0d71449cb610463634151da9be94e21",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-027-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/656138/cover_image.1628756394.jpg",
+    "sha256": "dc9c24f2f7593d407d62eca6e63ba0a69b70478391f23dbaa198b23e3f211a9d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-028-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672547/cover_image.1632498108.jpg",
+    "sha256": "d790b1aea695d04883af46c6e5aca092f74a03d5064e5beabf8857606949365d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-029-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/784734/cover_image.1643037729.jpg",
+    "sha256": "6946e18b54a414acd16a490f4927d94e44f951227798db9e37269383b4181114",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-030-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/798990/cover_image.1650878428.jpg",
+    "sha256": "3eae228f59f15f1b9439c4b827c3f8abc6885a391e563ca2895edad4846e948b",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-031-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/822543/cover_image.1659957447.jpg",
+    "sha256": "52709e60525ca957237d9f4cb27c817c0a582a54f114cb9567e5a421ca11bfe3",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-032-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/836154/cover_image.1666096119.jpg",
+    "sha256": "61702fc2c62d9ddf3d49582e51beced174ae58862ea242065f2cc5ca709bc48a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-033-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/853697/cover_image.1674827460.jpg",
+    "sha256": "ace33268361d216fc974aed93247aaa2d62636e047bcd187ca978407896b0983",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_CZ-034-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/863148/cover_image.1681827716.jpg",
+    "sha256": "c135f0e723afb2274081e0ceac20bdb54eb3fe20e37f20a2bb25de723e4ec468",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_DIVCI-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013580/cover_image.1768379480.jpg",
+    "sha256": "4e6e953ab77184ade8d809908e230006e77e15d84bf465d038b403b2d35922ed",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_DIVCI-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1013797/cover_image.1779118972.jpg",
+    "sha256": "8bb633001dac5c783ea2a52f067a3b1f3fc7e0535ac329c5a6ee58f2fdaf9d7c",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_EREN-001-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/933680/cover_image.1713522635.jpg",
+    "sha256": "81e705ad5d76ce7f2ec87a0a1c73ae7e1fa4e0b9ce8f02e1dfdff0f268a4a85d",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-UTOK_TITANU_EREN-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/959215/cover_image.1724431793.jpg",
+    "sha256": "4411b15456a26d13088a7ba13ea3fcfc8d8f132b47802a0d160443ea492c3f61",
+    "status": "mapped_new"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-002-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/644973/cover_image.1618260385.jpg",
+    "sha256": "9c2bcbb7a333aff9bf19bfd2b724f4430a4f61dbf6edeee240f4464a72d8cf2e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-003-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/655793/cover_image.1623616195.jpg",
+    "sha256": "db5b81e2020614e364f6b76b642d7b4663eea7d9d62723ba9a79199828302c8c",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-004-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/672511/cover_image.1632465402.jpg",
+    "sha256": "483bb1f48dcf5f9d3f9b534820b57d11d9ca38937782d4709814a2e049bbab9e",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-005-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/782867/cover_image.1641767483.jpg",
+    "sha256": "ef288de50c66b42ebbb72fa2bb38b81d537c28e4b5bf695907bf0731489ecde8",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-006-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/794875/cover_image.1648921302.jpg",
+    "sha256": "8e55070cd17010559005c40f801a41155e6cb974081a3e0e653e4230628eb331",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-007-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/802749/cover_image.1652690958.jpg",
+    "sha256": "3e68253871fb1ffc2ab08f3fd12a759a69cc6b84c7f267b979a1e40953089d97",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-008-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/819735/cover_image.1658311100.jpg",
+    "sha256": "395ad299dd128495a8e32395ea0b9166017732d1d90810fc9656200b2e35e7b6",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-009-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/834231/cover_image.1665149785.jpg",
+    "sha256": "f18ecc82696bd6764e41cda4548aaf165f2e141fb7229c1513ff591e18cb93ea",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-010-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/852575/cover_image.1674042363.jpg",
+    "sha256": "109521947c42c8ed5c2d05f74fd48f08197f133e3c71e5c986638e35b4cb6abf",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-011-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/860237/cover_image.1680008148.jpg",
+    "sha256": "5c3390501ae0e84994766c7197454a7f1c2318085f44eb5ae4a2e3918395dcdb",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-012-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/864809/cover_image.1682428247.jpg",
+    "sha256": "0d7d87962491dfbcfee4aa5305666c21d7c6a9658c1f85592c9f02f47d6819be",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-013-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/876358/cover_image.1689347318.jpg",
+    "sha256": "29bc13fc9111b79581464927c616bd449396a9bc5bd89136dd5fb5b483f502fc",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-014-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/893965/cover_image.1696331350.jpg",
+    "sha256": "a74c12a9c6468b7547cb2dd2e98786928edb6aabeb557dfc8b180ab05fca7dad",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-015-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/917979/cover_image.1702636795.jpg",
+    "sha256": "2b3f9eeda746394f7d513fa5bf0b7c580d1302a8fbbe47dce29323d1c606aa63",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-016-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/928654/cover_image.1717745655.jpg",
+    "sha256": "25635ad479738fcc9bb43a06a64342ff32113eebd6d774b9d69724bfd02fd9f4",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-017-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/937691/cover_image.1712938815.jpg",
+    "sha256": "c66a1ae8b4f251e0a75427109ca296ae23cfc5040b99ec41c908cbbeddef700a",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-018-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/945406/cover_image.1716042360.jpg",
+    "sha256": "749abe5e4f06ab5177fc1d5c645799947bc8d83434309f0d57a931d66b35956f",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-019-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/967745/cover_image.1724442897.jpg",
+    "sha256": "4b8630371f67f5f84f801f89b9bb4aa939106cdc255b90d625c52e05703573c7",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-020-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/983043/cover_image.1736585874.jpg",
+    "sha256": "d95e2d40fbdd6eb65175a4ab8bc9681a56a2fd2ed0487c5ad73985d09035866d",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-021-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/992985/cover_image.1741366944.jpg",
+    "sha256": "0f6837097af31d0b9e39ea115075b4eaa1416f3b5e0f3ca59c8797b264758c62",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-022-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1005059/cover_image.1746300869.jpg",
+    "sha256": "a034678b47381c196f6946306fda23a0c451aa5362d1adad71119ac53eec5821",
+    "status": "preserved_v04"
+  },
+  {
+    "id": "MANGA-ZABIJAK_DEMONU_CZ-023-001",
+    "source": "https://www.obchod.crew.cz/im/coc/1280/0/content/1008999/cover_image.1753708819.jpg",
+    "sha256": "fe4666bcddb9d4ad02cf2084bc0d962726a9f3b0b0b59ace420c8233dcc8bd11",
+    "status": "preserved_v04"
+  }
+]
