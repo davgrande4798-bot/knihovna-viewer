@@ -1,0 +1,239 @@
+name: Complete missing 3D front covers V0.18.18
+on:
+  push:
+    branches: [cover-download-pilot-20261214]
+    paths: ['.github/workflows/cover-viewer-complete-v05.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: covers-bulk
+          run-id: 49384024661
+          github-token: ${{ github.token }}
+          path: input/bulk
+      - uses: actions/download-artifact@v4
+        with:
+          name: covers-retry-v05
+          run-id: 49414420777
+          github-token: ${{ github.token }}
+          path: input/retry
+      - uses: actions/download-artifact@v4
+        with:
+          name: covers-special-v05
+          run-id: 49414557542
+          github-token: ${{ github.token }}
+          path: input/special
+      - name: Build and verify extra atlas
+        shell: bash
+        run: |
+          python -m pip install Pillow
+          cat > /tmp/complete-covers.py <<'PY'
+          import json, pathlib as pl, zipfile, struct, hashlib, io, math, collections, re
+          from PIL import Image,ImageOps
+          P=pl.Path
+          html=P('viewer-018-17.html').read_text(encoding='utf-8')
+          D=json.loads(html.split('const D=',1)[1].split(', V=',1)[0])
+          raw=P('real-r25-vertices.bin').read_bytes()
+          a=struct.unpack('<%df'%(len(raw)//4),raw)
+          old=json.loads(P('covers-v04/mapping.json').read_text())
+          assert len(old['entries'])==236 and old['float_count']==len(a) and hashlib.sha256(raw).hexdigest()==old['vertex_sha256']
+          archives=[zipfile.ZipFile('input/bulk/covers-all.zip'),zipfile.ZipFile('input/retry/covers-retry.zip'),zipfile.ZipFile('input/special/covers-special.zip')]
+          records={}
+          for z in archives:
+              for r in json.loads(z.read('report.json')):
+                  if r['status']=='candidate_downloaded':
+                      assert r['id'] not in records
+                      records[r['id']]=(r,z)
+          assert len(records)==336
+          books={b['id']:(i+1,b) for i,b in enumerate(D['books'])}
+          assert len(books)==347
+          tri=collections.defaultdict(list)
+          for i in range(0,len(a),48):
+              ids=[round(a[j+15]) for j in (i,i+16,i+32)]
+              if ids[0]>0 and len(set(ids))==1:tri[ids[0]].append(i)
+          def verts(i):return (i,i+16,i+32)
+          def dot(x,y):return sum(u*v for u,v in zip(x,y))
+          def face(i,axis,sign,plane=None):
+              return all(a[j+3+axis]*sign>.9 and (plane is None or abs(a[j+axis]-plane)<.0002) for j in verts(i))
+          def area(i):
+              x,y,z=[a[j:j+3] for j in verts(i)]
+              u=[y[k]-x[k] for k in range(3)];v=[z[k]-x[k] for k in range(3)]
+              return math.sqrt(sum((u[(k+1)%3]*v[(k+2)%3]-u[(k+2)%3]*v[(k+1)%3])**2 for k in range(3)))/2
+          report=[];todo=[]
+          for id,(r,z) in sorted(records.items()):
+              q={'id':id,'source':r['source'],'sha256':r['sha256']}
+              report.append(q)
+              if id in old['entries']:q['status']='preserved_v04';continue
+              if id not in books:q['status']='not_placed';continue
+              n,b=books[id];lo,hi=[[v/1000 for v in x] for x in b['world_aabb_mm']]
+              dims=[hi[k]-lo[k] for k in range(3)];axis=min(range(3),key=lambda k:dims[k])
+              key=r['edition_key']
+              # Preserve the approved camera's front-face rules. Only currently untextured, full rectangular faces qualify.
+              if key=='Kral_developeru_CZ':
+                  if axis!=0:q['status']='deferred_orientation';continue
+                  sign=-1;up=[0,0,-1];right=[0,1,0] # top toward rear; left-bound manhwa
+              elif axis==0:
+                  sign=-1;up=[0,1,0];right=[0,0,1]
+              elif axis==1:
+                  sign=-1 if key=='Bleach_CZ' and r['volume']==22 else 1
+                  up=[sign,0,0];right=[0,0,1]
+              else:
+                  q['status']='deferred_orientation';continue
+              ts=tri[n];textured=[i for i in ts if any(a[j+10]>=0 for j in verts(i))]
+              if any(face(i,axis,sign) or face(i,axis,-sign) for i in textured):
+                  q['status']='protected_existing_wide_face';continue
+              if key=='Kral_developeru_CZ':
+                  spine_ok=any(face(i,1,-1) for i in textured)
+              else:
+                  spine_ok=any(face(i,2,1) for i in textured)
+              if not spine_ok:q['status']='deferred_spine';continue
+              plane=hi[axis] if sign>0 else lo[axis]
+              fs=[i for i in ts if face(i,axis,sign,plane) and area(i)>1e-8]
+              expected=math.prod(dims[k] for k in range(3) if k!=axis)
+              if len(fs)!=2 or abs(sum(map(area,fs))-expected)>expected*.002 or any(a[j+10]>=0 for i in fs for j in verts(i)):
+                  q['status']='deferred_geometry';continue
+              data=z.read(r['file']);assert hashlib.sha256(data).hexdigest()==r['sha256']
+              with Image.open(io.BytesIO(data)) as im:
+                  assert list(im.size)==r['pixels'];im.verify()
+              todo.append((id,r,z,n,b,fs,axis,sign,lo,hi,right,up));q['status']='mapped_new'
+          assert len(todo)>50
+          # second atlas uses its own texture unit and never changes the original atlas.
+          S=2048;cols=12;nr=math.ceil(len(todo)/cols);cw=S//cols;ch=S//nr;pad=4
+          atlas=Image.new('RGB',(S,S),(240,240,240));mapping={};changed=set()
+          oldvertices={v[0] for e in old['entries'].values() for v in e['vertices']}
+          for slot,(id,r,z,n,b,fs,axis,sign,lo,hi,right,up) in enumerate(todo):
+              with Image.open(io.BytesIO(z.read(r['file']))) as im:
+                  im=ImageOps.exif_transpose(im).convert('RGB');im.thumbnail((cw-2*pad,ch-2*pad),Image.Resampling.LANCZOS)
+                  w,h=im.size;x=(slot%cols)*cw+(cw-w)//2;y=(slot//cols)*ch+(ch-h)//2
+                  atlas.paste(im,(x,y))
+                  for box,pos,sz in [((0,0,1,h),(x-pad,y),(pad,h)),((w-1,0,w,h),(x+w,y),(pad,h)),((0,0,w,1),(x,y-pad),(w,pad)),((0,h-1,w,h),(x,y+h),(w,pad))]:atlas.paste(im.crop(box).resize(sz),pos)
+                  for xx,yy,sx,sy in [(x-pad,y-pad,0,0),(x+w,y-pad,w-1,0),(x-pad,y+h,0,h-1),(x+w,y+h,w-1,h-1)]:atlas.paste(Image.new('RGB',(pad,pad),im.getpixel((sx,sy))),(xx,yy))
+              tile=[(x+.5)/S,(y+.5)/S,(x+w-.5)/S,(y+h-.5)/S]
+              points=[a[j:j+3] for i in fs for j in verts(i)]
+              us=[dot(p,right) for p in points];vs=[dot(p,up) for p in points]
+              assert max(us)>min(us) and max(vs)>min(vs)
+              vv=[]
+              for i in fs:
+                  for j in verts(i):
+                      assert j not in changed and j not in oldvertices and a[j+10]<0
+                      changed.add(j)
+                      u=(dot(a[j:j+3],right)-min(us))/(max(us)-min(us))
+                      v=(max(vs)-dot(a[j:j+3],up))/(max(vs)-min(vs))
+                      vv.append([j,4+tile[0]+u*(tile[2]-tile[0]),tile[1]+v*(tile[3]-tile[1])])
+              mapping[id]={'index':n,'axis':axis,'sign':sign,'vertices':vv,'tile':tile,'pixels':[w,h],'up':up,'right':right}
+          out=P('covers-v05');out.mkdir(exist_ok=True)
+          atlas.save(out/'front-atlas.jpg',quality=93,subsampling=0,optimize=True)
+          with Image.open(out/'front-atlas.jpg') as im:assert im.size==(S,S);im.verify()
+          counts=dict(collections.Counter(q['status'] for q in report))
+          manifest={'revision':'0.18.18','base':'REAL R25','vertex_sha256':hashlib.sha256(raw).hexdigest(),'float_count':len(a),'atlas_size':S,'entries':mapping,'counts':counts}
+          (out/'mapping.json').write_text(json.dumps(manifest,separators=(',',':')),encoding='utf-8')
+          (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V05_MAPPING',json.dumps(counts),flush=True)
+          print('NOT_MAPPED',json.dumps([q for q in report if q['status'] not in ('preserved_v04','mapped_new')]),flush=True)
+          def replace_once(a,b):
+              global html
+              assert html.count(a)==1,('anchor',a[:100],html.count(a))
+              html=html.replace(a,b)
+          newpatch=r'''
+          let coverImage2=null,coverMap2=null,coverTexture2=null,coverTextureImage2=null;
+          function patchExtraCoverFaces(data,map){
+           const a=new Float32Array(data);if(a.length!==map.float_count)return {data,count:0};
+           const out=new Float32Array(a);let count=0;
+           for(const [id,e] of Object.entries(map.entries)){
+            const idx=initialIndex.get(id),axis=e.axis,sign=e.sign;
+            if(idx===undefined||idx+1!==e.index||!Number.isInteger(axis)||axis<0||axis>2||Math.abs(sign)!==1||e.vertices.length!==6)continue;
+            const box=initialBases[idx].aabb,lo=box[0].map(x=>x/1000),hi=box[1].map(x=>x/1000),plane=sign>0?hi[axis]:lo[axis],js=new Set();
+            if(!e.vertices.every(([j,u,v])=>Number.isInteger(j)&&j%16===0&&j>=0&&j+15<a.length&&!js.has(j)&&js.add(j)&&Math.round(a[j+15])===e.index&&a[j+10]<0&&a[j+3+axis]*sign>.9&&Math.abs(a[j+axis]-plane)<.0002&&[0,1,2].every(k=>a[j+k]>=lo[k]-.0002&&a[j+k]<=hi[k]+.0002)&&u>=4&&u<=5&&v>=0&&v<=1))continue;
+            for(const [j,u,v] of e.vertices){out[j+6]=out[j+7]=out[j+8]=out[j+9]=1;out[j+10]=u;out[j+11]=v;}
+            count++;
+           }
+           return {data:out.buffer,count};
+          }
+          function bindExtraCoverTexture(){
+           gl.activeTexture(gl.TEXTURE3);
+           if(!coverTexture2){coverTexture2=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,coverTexture2);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));}
+           else gl.bindTexture(gl.TEXTURE_2D,coverTexture2);
+           if(coverImage2&&coverTextureImage2!==coverImage2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,coverImage2);coverTextureImage2=coverImage2;}
+           gl.uniform1i(U.extraCover,3);gl.activeTexture(gl.TEXTURE0);
+          }
+          async function initExtraCoverAtlas(){
+           try{
+            const [r,im]=await Promise.all([fetch("covers-v05/mapping.json"),decodeCover("covers-v05/front-atlas.jpg")]);
+            if(!r.ok||im.width!==2048||im.height!==2048)throw Error("Neplatný atlas");
+            const m=await r.json();if(m.revision!=="0.18.18"||m.atlas_size!==2048||!m.entries)throw Error("Neplatná mapa");
+            coverMap2=m;coverImage2=im;coverRevision++;coverOriginalData=null;coverPatchedData=null;render();
+           }catch(e){console.warn("Doplňkový atlas není dostupný",e);}
+          }
+          '''
+          replace_once('function coverAssetData(data){',newpatch+'function coverAssetData(data){')
+          start=html.index('function coverAssetData(data){');end=html.index('function bindCoverTexture()',start)
+          html=html[:start]+r'''function coverAssetData(data){
+           if(renderMode!=="REAL"||!realAssets||data!==realAssets.data)return data;
+           if(coverOriginalData!==data){
+            coverOriginalData=data;let result=data,count=0;
+            if(coverImage&&coverMap){const p=patchBulkCoverFaces(result,coverMap);result=p.data;count+=p.count;}
+            if(coverImage2&&coverMap2){const p=patchExtraCoverFaces(result,coverMap2);result=p.data;count+=p.count;}
+            coverPatchedData=result;coverNotice("Přední obálky · "+count);
+           }
+           return coverPatchedData||data;
+          }
+          '''+html[end:]
+          replace_once('uniform sampler2D originalCover;','uniform sampler2D originalCover;uniform sampler2D extraCover;')
+          replace_once('c*=vt.x>1.5?texture2D(originalCover,vec2(vt.x-2.,vt.y)):texture2D(atlas,vt);','c*=vt.x>3.5?texture2D(extraCover,vec2(vt.x-4.,vt.y)):vt.x>1.5?texture2D(originalCover,vec2(vt.x-2.,vt.y)):texture2D(atlas,vt);')
+          replace_once("'vp','atlas','originalCover','room'","'vp','atlas','originalCover','extraCover','room'")
+          replace_once('bindReadingTexture();bindCoverTexture();','bindReadingTexture();bindCoverTexture();bindExtraCoverTexture();')
+          replace_once('let original=a[i+10]>1.5,img=original&&coverImage?coverImage:softImage,s=[0,1,2].map(k=>[(a[i+k*16+10]-(original?2:0))*img.width','let original=a[i+10]>1.5,extra=a[i+10]>3.5,img=extra&&coverImage2?coverImage2:original&&coverImage?coverImage:softImage,s=[0,1,2].map(k=>[(a[i+k*16+10]-(extra?4:original?2:0))*img.width')
+          # Start additional atlas from the same existing initialization point; don't touch camera or selection code.
+          replace_once('async function initCoverAtlas(){','async function initCoverAtlas(){\n initExtraCoverAtlas();')
+          html=html.replace('0.18.17','0.18.18')
+          assert 'map.revision!=="0.18.12"' in html
+          P('viewer-018-18.html').write_text(html,encoding='utf-8')
+          for i,m in enumerate(re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script>',html,re.I)):
+              if 'src=' not in m[1]:P('/tmp/extra-script-%d.js'%i).write_text(m[2],encoding='utf-8')
+          # Exact runtime patch test, applied after v04 to guarantee no original UVs or geometry change.
+          oldpatch=html[html.index('function patchBulkCoverFaces('):html.index('let coverImage2=')]
+          P('/tmp/extra-test.cjs').write_text(oldpatch+newpatch.split('function bindExtraCoverTexture')[0]+r'''
+          const fs=require('fs');
+          const D=JSON.parse(fs.readFileSync('viewer-018-18.html','utf8').split('const D=')[1].split(', V=')[0]);
+          const initialBases=D.books.map(b=>({id:b.id,aabb:b.world_aabb_mm}));
+          const initialIndex=new Map(initialBases.map((b,i)=>[b.id,i]));
+          const b=fs.readFileSync('real-r25-vertices.bin'),data=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
+          const old=JSON.parse(fs.readFileSync('covers-v04/mapping.json')),m=JSON.parse(fs.readFileSync('covers-v05/mapping.json'));
+          const p=patchBulkCoverFaces(data,old),r=patchExtraCoverFaces(p.data,m);
+          if(p.count!==236||r.count!==Object.keys(m.entries).length)throw Error('patch count '+p.count+' '+r.count);
+          const a=new Float32Array(p.data),c=new Float32Array(r.data),allowed=new Set(Object.values(m.entries).flatMap(e=>e.vertices.map(v=>v[0])));
+          for(let i=0;i<a.length;i++)if(a[i]!==c[i]&&(!allowed.has(i-i%16)||i%16<6||i%16>11))throw Error('unexpected change '+i);
+          const testId=Object.keys(m.entries)[0],k=m.entries[testId].vertices[0][0];a[k+10]=.5;
+          if(patchExtraCoverFaces(p.data,m).count!==r.count-1)throw Error('existing UV protection failed');
+          console.log('V05_RUNTIME_TEST',p.count,r.count,'original geometry and UVs preserved');
+          ''',encoding='utf-8')
+          
+          PY
+          python /tmp/complete-covers.py
+          for f in /tmp/extra-script-*.js; do node --check "$f"; done
+          node /tmp/extra-test.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cover-viewer-018-18
+          path: |
+            viewer-018-18.html
+            covers-v05/
+          retention-days: 30
+      - name: Publish new version only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add viewer-018-18.html covers-v05/front-atlas.jpg covers-v05/mapping.json covers-v05/report.json
+          git diff --cached --stat
+          git commit -m "Viewer 0.18.18: remaining front covers in separate atlas"
+          git push origin HEAD:main
