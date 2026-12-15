@@ -1147,7 +1147,7 @@ $("editOpen").onclick=()=>{if(workSession){endMove();return}originalOpenEdit()};
 
 /* Desktop manipulation overlay: all edits pass through existing placement validation. */
 const cadNS="http://www.w3.org/2000/svg",cadView=viewportDrag;
-const cadSvg=document.createElementNS(cadNS,"svg");cadSvg.id="cadGizmo";cadSvg.setAttribute("aria-label","Manipulační osy knihy");cadSvg.hidden=true;cadView.append(cadSvg);
+const cadSvg=document.createElementNS(cadNS,"svg");cadSvg.id="cadGizmo";cadSvg.setAttribute("aria-label","Manipulační osy knihy");cadSvg.setAttribute("hidden","");cadView.append(cadSvg);
 const cadBar=node("div",undefined,"cad-bar");cadBar.hidden=true;
 const cadMove=node("button","↔ Posun"),cadRotate=node("button","⟳ Otočení"),cadOff=node("button","Skrýt osy");
 for(const b of [cadMove,cadRotate,cadOff])b.type="button";
@@ -1181,22 +1181,22 @@ function cadRotationDirection(from,to,center,shift=false){
 }
 function cadRefresh(){
  const active=!!(movePreview&&unlocked&&!movePanel.hidden&&ready&&!pullPhase);
- cadBar.hidden=!active;cadHelp.hidden=!active||!cadVisible;cadSvg.hidden=true;cadPose=null;
+ cadBar.hidden=!active;cadHelp.hidden=!active||!cadVisible;cadPose=null;const hide=()=>cadSvg.setAttribute("hidden","");
  cadMove.classList.toggle("active",cadMode==="move"&&cadVisible);cadRotate.classList.toggle("active",cadMode==="rotate"&&cadVisible);
  cadMove.setAttribute("aria-pressed",String(cadMode==="move"&&cadVisible));cadRotate.setAttribute("aria-pressed",String(cadMode==="rotate"&&cadVisible));cadOff.textContent=cadVisible?"Skrýt osy":"Zobrazit osy";
  cadRotate.disabled=!!workGroup.size;
- if(!active||!cadVisible)return;
+ if(!active||!cadVisible){hide();return}
  if(cadMode==="rotate"&&workGroup.size)cadMode="move";
  cadHelp.textContent=cadMode==="move"?"Táhni barevnou osu · X/Y/Z · šikmá náhradní osa při pohledu přímo do osy":"Táhni barevný oblouk nebo klikni pro +90° · Shift+klik −90° · otočení po 90°";
- if(workParked.has(movePreview.id)&&!movePreview.record)return;
+ if(workParked.has(movePreview.id)&&!movePreview.record){hide();return}
  const b=dragBox(),w=cv.clientWidth,h=cv.clientHeight,m=camera();
- if(!w||!h)return;
+ if(!w||!h){hide();return}
  const mid=b.lo.map((v,k)=>v+b.size[k]/2),c=cadProject(mid,m,w,h);
- if(!c||c[0]<0||c[1]<0||c[0]>w||c[1]>h)return;
+ if(!c||c[0]<0||c[1]<0||c[0]>w||c[1]>h){hide();return}
  const ends=[0,1,2].map(k=>cadProject(mid.map((v,j)=>v+(k===j?100:0)),m,w,h));
  const scale=2000*dist*Math.tan(Math.PI/8)/(h*Math.min(1,w/h));
  const layout=cadAxisLayout(c,ends,scale);
- cadPose={center:c,layout};cadSvg.setAttribute("viewBox","0 0 "+w+" "+h);cadSvg.hidden=false;
+ cadPose={center:c,layout};cadSvg.setAttribute("viewBox","0 0 "+w+" "+h);cadSvg.removeAttribute("hidden");
  cadCenter.setAttribute("cx",c[0]);cadCenter.setAttribute("cy",c[1]);
  for(let k=0;k<3;k++){
   const hnd=cadHandles[k],a=layout[k];let path,head="",label;
@@ -1226,11 +1226,11 @@ function cadStart(e,k,el){
  if(e.button!==0||!cadPose||!movePreview||!unlocked||directGesture||cadGesture||pullPhase||gesture||pickPointer)return;
  if(cadMode==="rotate"&&workGroup.size)return;
  e.preventDefault();e.stopPropagation();const b=dragBox(),r=cv.getBoundingClientRect();
- cadGesture={id:e.pointerId,k,mode:cadMode,origin:[e.clientX-r.left,e.clientY-r.top],client:[e.clientX,e.clientY],layout:cadPose.layout[k],center:cadPose.center.slice(),lo:b.lo.slice(),sh:b.sh,size:b.size.slice(),rot:movePreview.rot.slice(),record:movePreview.record?workCopy(movePreview.record):null,target:movePreview.target,inputs:axes.map(a=>a.input.value),dest:moveDest.value,disabled:savePosition.disabled,msg:moveMsg.textContent,color:moveMsg.style.color,shift:e.shiftKey,changed:false};
+ cadGesture={id:e.pointerId,bookId:movePreview.id,k,mode:cadMode,origin:[e.clientX-r.left,e.clientY-r.top],client:[e.clientX,e.clientY],layout:cadPose.layout[k],center:cadPose.center.slice(),lo:b.lo.slice(),sh:b.sh,size:b.size.slice(),rot:movePreview.rot.slice(),record:movePreview.record?workCopy(movePreview.record):null,target:movePreview.target,inputs:axes.map(a=>a.input.value),dest:moveDest.value,disabled:savePosition.disabled,msg:moveMsg.textContent,color:moveMsg.style.color,shift:e.shiftKey,changed:false};
  try{el.setPointerCapture(e.pointerId)}catch(_){}
 }
 function cadApply(e){
- const g=cadGesture;if(!g||!movePreview||g.mode!=="move")return;
+ const g=cadGesture;if(!g||!movePreview||movePreview.id!==g.bookId||g.mode!=="move")return;
  const dx=e.clientX-g.client[0],dy=e.clientY-g.client[1];if(Math.hypot(dx,dy)<3&&!g.changed)return;
  g.changed=true;const a=g.layout,delta=(dx*a.ux+dy*a.uy)*a.mmPerPixel;
  const lo=g.lo.map((v,k)=>v+(k===g.k?delta:0)),q=dragSnap(lo,g.size,g.sh,[g.k]),d=moveShelf(g.sh);
@@ -1243,7 +1243,7 @@ function cadFinish(e,cancel){
  const g=cadGesture;if(!g||g.id!==e.pointerId)return;e.preventDefault();e.stopPropagation();
  if(cancel){if(cadFrame)cancelAnimationFrame(cadFrame);cadFrame=0;cadEvent=null}else{cadEvent={clientX:e.clientX,clientY:e.clientY};cadFlush()}
  cadGesture=null;mark.style.display="none";
- if(!movePreview)return;
+ if(!movePreview||movePreview.id!==g.bookId){render();return}
  if(cancel){movePreview.rot=g.rot;movePreview.record=g.record;movePreview.target=g.target;moveDest.value=g.dest;axes.forEach((a,k)=>a.input.value=g.inputs[k]);savePosition.disabled=g.disabled;moveMsg.textContent=g.msg;moveMsg.style.color=g.color;previewRevision++}
  else if(g.mode==="rotate"){const r=cv.getBoundingClientRect(),to=[e.clientX-r.left,e.clientY-r.top];rotatePreview(g.k,cadRotationDirection(g.origin,to,g.center,g.shift||e.shiftKey))}
  else if(g.changed&&workSession&&!savePosition.disabled)stageWork();
@@ -1261,7 +1261,7 @@ let contextStart=null;
 function closeCadMenu(){context.hidden=true}
 function contextAction(label,action,disabled=false){const b=node("button",label);b.type="button";b.disabled=disabled;b.onclick=()=>{closeCadMenu();action()};context.append(b)}
 function openCadMenu(e){
- if(!ready||pullPhase||cadGesture||directGesture||dialog.open)return;
+ if(!ready||pullPhase||cadGesture||directGesture||dialog.open||!matchMedia("(pointer:fine)").matches)return;
  const id=hitBook(e),b=D.books[id-1];render();if(!b||workParked.has(id))return;
  context.replaceChildren(node("strong",b.series+" "+b.volume+" · "+b.language));
  if(workSession){
@@ -1277,9 +1277,9 @@ function openCadMenu(e){
  const r=cadView.getBoundingClientRect();context.style.left=Math.max(4,Math.min(e.clientX-r.left,r.width-context.offsetWidth-5))+"px";context.style.top=Math.max(4,Math.min(e.clientY-r.top,r.height-context.offsetHeight-5))+"px";
  context.querySelector("button:not(:disabled)")?.focus({preventScroll:true});
 }
-cadView.addEventListener("pointerdown",e=>{if(e.button!==2||e.target!==cv)return;e.stopPropagation();contextStart=[e.clientX,e.clientY];closeCadMenu()},true);
-cadView.addEventListener("pointerup",e=>{if(e.button!==2||e.target!==cv)return;e.stopPropagation();if(contextStart&&Math.hypot(e.clientX-contextStart[0],e.clientY-contextStart[1])<6)openCadMenu(e);contextStart=null},true);
-cadView.addEventListener("contextmenu",e=>{if(e.target===cv||context.contains(e.target))e.preventDefault()});
+cadView.addEventListener("pointerdown",e=>{if(e.button!==2||e.target!==cv||!matchMedia("(pointer:fine)").matches)return;e.stopPropagation();contextStart=[e.clientX,e.clientY];closeCadMenu()},true);
+cadView.addEventListener("pointerup",e=>{if(e.button!==2||e.target!==cv||!matchMedia("(pointer:fine)").matches)return;e.stopPropagation();if(contextStart&&Math.hypot(e.clientX-contextStart[0],e.clientY-contextStart[1])<6)openCadMenu(e);contextStart=null},true);
+cadView.addEventListener("contextmenu",e=>{if(matchMedia("(pointer:fine)").matches&&(e.target===cv||context.contains(e.target)))e.preventDefault()});
 document.addEventListener("pointerdown",e=>{if(!context.hidden&&!context.contains(e.target))closeCadMenu()},true);
 window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!context.hidden){closeCadMenu();e.preventDefault();e.stopImmediatePropagation()}},true);
 // Compact editor: retain all original nodes, events and validation; advanced numerical controls are collapsible.
