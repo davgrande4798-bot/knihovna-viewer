@@ -2306,7 +2306,7 @@ main>aside .viewer-tabs{z-index:2}
 })();</script><style id="viewer25Styles">
 body.viewer25{--v25-ink:#f3eef0;--v25-muted:#bfb5bf;--v25-panel:#1c1920;--v25-edge:#665460;--v25-accent:#ac333c;--v25-accent-edge:#e16c72}
 :root:not([data-theme="manga"]) body.viewer25{--v25-panel:var(--theme-base,#18212c);--v25-edge:var(--theme-edge,#46556a);--v25-accent:var(--theme-active,#315373);--v25-accent-edge:var(--theme-accent,#9bbddd)}
-.viewer25 [hidden]{display:none!important}
+.viewer25 :is(.v25-empty,.v25-browse)[hidden]{display:none!important}
 .viewer25 header{gap:12px;flex-wrap:wrap;background-color:#17151de8}
 .viewer25 header>div:first-child{flex:1 1 165px}
 .viewer25 .header-actions{flex:0 1 auto;flex-wrap:wrap}
@@ -2394,15 +2394,15 @@ body.viewer25{--v25-ink:#f3eef0;--v25-muted:#bfb5bf;--v25-panel:#1c1920;--v25-ed
 </style><script id="viewer25Logic">(()=> {
  const stage=document.querySelector(".stage"),viewport=stage.querySelector(".viewport"),tools=stage.querySelector(".tools"),primary=tools.querySelector(".primary-tools"),quick=tools.querySelector(".quick-tools"),header=document.querySelector("header"),headActions=header.querySelector(".header-actions"),overview=$("overviewPanel"),detailPanel=$("selectedDetailPanel"),originalTools=$("bookTools"),searchFold=$("searchFold"),main=document.querySelector("main");
  const paths={home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',book:'<path d="M12 5c-3-3-7-3-10-1v15c3-2 7-2 10 1 3-3 7-3 10-1V4c-3-2-7-2-10 1zM12 5v15"/>',chart:'<path d="M4 20V10m5 10V4m6 16v-7m5 7V7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 1-1 2-1 3m0 3h.01"/>',pointer:'<path d="m4 3 15 10-7 1-3 7z"/>',move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/>',rotate:'<path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/>',plus:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/>',minus:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6"/>',reset:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',mouse:'<rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 5v5"/>'};
- function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+ function makeNode(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
  function icon(name){const n=document.createElementNS("http://www.w3.org/2000/svg","svg");n.setAttribute("viewBox","0 0 24 24");n.setAttribute("fill","none");n.setAttribute("stroke","currentColor");n.setAttribute("stroke-width","1.8");n.setAttribute("stroke-linecap","round");n.setAttribute("stroke-linejoin","round");n.setAttribute("aria-hidden","true");n.innerHTML=paths[name]||paths.help;return n}
- function button(label,glyph,action,cls=""){const b=el("button","v25-button "+cls);b.type="button";if(glyph)b.append(icon(glyph));b.append(el("span","",label));b.addEventListener("click",action);return b}
- function dialog(title,id){const d=el("dialog","v25-dialog");d.id=id;d.setAttribute("aria-labelledby",id+"Title");const head=el("div","v25-dialog-head"),h=el("h2","",title);h.id=id+"Title";const x=button("Zavřít","close",()=>d.close());head.append(h,x);const content=el("div","v25-dialog-body");d.append(head,content);tools.append(d);let opener=null;d.addEventListener("close",()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null});d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();d.close()}});return {d,content,open(from){if(d.open||document.querySelector("dialog[open]"))return;opener=from;d.showModal();d.scrollTop=0;x.focus({preventScroll:true})}}}
+ function button(label,glyph,action,cls=""){const b=makeNode("button","v25-button "+cls);b.type="button";if(glyph)b.append(icon(glyph));b.append(makeNode("span","",label));b.addEventListener("click",action);return b}
+ function dialog(title,id){const d=makeNode("dialog","v25-dialog");d.id=id;d.setAttribute("aria-labelledby",id+"Title");const head=makeNode("div","v25-dialog-head"),h=makeNode("h2","",title);h.id=id+"Title";const x=button("Zavřít","close",()=>d.close());head.append(h,x);const content=makeNode("div","v25-dialog-body");d.append(head,content);tools.append(d);let opener=null;d.addEventListener("close",()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null});d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();d.close()}});return {d,content,open(from){if(d.open||document.querySelector("dialog[open]"))return;opener=from;d.showModal();d.scrollTop=0;x.focus({preventScroll:true})}}}
  const library=dialog("Výběr knihovny","v25Library"),settings=dialog("Nastavení zobrazení","v25Settings"),help=dialog("Jak ovládat Viewer","v25Help");
- library.content.append(el("p","","Zobrazení můžeš kdykoliv omezit na místnost nebo konkrétní polici."),tools.querySelector(".location-tools"));
+ library.content.append(makeNode("p","","Zobrazení můžeš kdykoliv omezit na místnost nebo konkrétní polici."),tools.querySelector(".location-tools"));
  const advanced=tools.querySelector(".advanced-tools"),advContent=advanced.querySelector(".advanced-content");
- settings.content.append(headActions.querySelector("label.theme-control:not(.model-control)"),headActions.querySelector(".model-control"),advContent);advanced.hidden=true;
- const nav=el("nav","v25-nav");nav.setAttribute("aria-label","Hlavní navigace");
+ const themeLabel=headActions.querySelector("label.theme-control:not(.model-control)"),modelLabel=headActions.querySelector(".model-control");themeLabel.prepend(makeNode("span","","Motiv"));modelLabel.prepend(makeNode("span","","Model"));settings.content.append(themeLabel,modelLabel,advContent);advanced.hidden=true;
+ const nav=makeNode("nav","v25-nav");nav.setAttribute("aria-label","Hlavní navigace");
  const libButton=button("Knihovna","home",e=>library.open(e.currentTarget));
  const evidenceButton=button("Evidence","book",()=>openOverview("catalog"));
  const statsButton=button("Statistiky","chart",()=>openOverview("stats"));
@@ -2411,9 +2411,9 @@ body.viewer25{--v25-ink:#f3eef0;--v25-muted:#bfb5bf;--v25-panel:#1c1920;--v25-ed
  nav.append(libButton,evidenceButton,statsButton,settingsButton,helpButton);header.insertBefore(nav,headActions);
  const localLibrary=button("Knihovna","home",e=>library.open(e.currentTarget),"v25-local-library");
  const localSettings=button("Nastavení","gear",e=>settings.open(e.currentTarget),"v25-local-library");
- const stageLabel=el("div","v25-stage-label","3D knihovna");stageLabel.append(el("small","","Kliknutím vybereš knihu"));primary.prepend(stageLabel);quick.prepend(localLibrary,localSettings);
+ const stageLabel=makeNode("div","v25-stage-label","3D knihovna");stageLabel.append(makeNode("small","","Kliknutím vybereš knihu"));primary.prepend(stageLabel);quick.prepend(localLibrary,localSettings);
  $("reset").textContent="↺ Reset";$("fullQuick").textContent="⛶ Celá obrazovka";
- const rail=el("div","v25-camera");rail.setAttribute("role","group");rail.setAttribute("aria-label","Ovládání kamery");
+ const rail=makeNode("div","v25-camera");rail.setAttribute("role","group");rail.setAttribute("aria-label","Ovládání kamery");
  const modes=new Map();let mode="select",drag=null;
  function setMode(next){mode=next;for(const [key,b] of modes)b.setAttribute("aria-pressed",String(key===mode));viewport.classList.toggle("v25-pan",mode==="pan");viewport.classList.toggle("v25-orbit",mode==="orbit")}
  for(const [key,label,glyph,tip] of [["select","Vybrat","pointer","Klikni na knihu nebo tažením otoč pohled"],["pan","Pohyb","move","Táhni levým tlačítkem pro posun kamery"],["orbit","Otáčet","rotate","Táhni levým tlačítkem pouze pro otáčení"]]){const b=button(label,glyph,()=>setMode(key));b.dataset.mode25=key;b.title=tip;modes.set(key,b);rail.append(b)}
@@ -2428,38 +2428,38 @@ body.viewer25{--v25-ink:#f3eef0;--v25-muted:#bfb5bf;--v25-panel:#1c1920;--v25-ed
  for(const name of ["pointerup","pointercancel","lostpointercapture"])viewport.addEventListener(name,e=>{if(drag&&e.pointerId===drag.id){consume(e);finishDrag()}},true);
  window.addEventListener("blur",finishDrag);
  const movePanel=stage.querySelector(".move-panel");if(movePanel)new MutationObserver(()=>{if(!movePanel.hidden){finishDrag();setMode("select")}}).observe(movePanel,{attributes:true,attributeFilter:["hidden"]});
- const cardNav=el("div","v25-subnav");cardNav.setAttribute("role","group");cardNav.setAttribute("aria-label","Obsah přehledu");
+ const cardNav=makeNode("div","v25-subnav");cardNav.setAttribute("role","group");cardNav.setAttribute("aria-label","Obsah přehledu");
  const sections=new Map();
  function setSection(view){overview.dataset.view25=view;for(const [k,b] of sections)b.setAttribute("aria-pressed",String(k===view));if(view==="catalog")searchFold.open=true}
  function openOverview(view){if(main.classList.contains("desktop-overview-hidden")&&!$("desktopOverview").disabled)$("desktopOverview").click();$("overviewTab").click();setSection(view);if(view==="catalog")$("search").focus({preventScroll:true})}
  for(const [view,label,glyph] of [["book","Svazek","book"],["stats","Přehled","chart"],["reading","Četba","book"]]){const b=button(label,glyph,()=>setSection(view));sections.set(view,b);cardNav.append(b)}
  overview.prepend(cardNav);
- const empty=el("section","v25-card v25-empty");empty.append(el("h2","","Vyber si knihu"),el("p","","Klikni na libovolný svazek v 3D knihovně. Potom ho můžeš vytáhnout nebo prohlížet samostatně."),button("Vyhledat mangu","book",()=>openOverview("catalog")));
+ const empty=makeNode("section","v25-card v25-empty");empty.append(makeNode("h2","","Vyber si knihu"),makeNode("p","","Klikni na libovolný svazek v 3D knihovně. Potom ho můžeš vytáhnout nebo prohlížet samostatně."),button("Vyhledat mangu","book",()=>openOverview("catalog")));
  cardNav.after(empty,detailPanel);
  detailPanel.querySelector("h2").textContent="Vybraný svazek";
- const actions=el("div","v25-book-actions"),mirror=new Map();
+ const actions=makeNode("div","v25-book-actions"),mirror=new Map();
  function proxy(id,glyph,cls=""){const src=$(id),b=button(src.textContent,glyph,()=>src.click(),cls);mirror.set(id,b);return b}
  actions.append(proxy("pullBook","book","v25-primary"),proxy("isolateBook","pointer"));
- const browse=el("div","v25-browse"),browseText=el("span");browse.append(proxy("bookPrev",null),browseText,proxy("bookNext",null));actions.append(browse);
+ const browse=makeNode("div","v25-browse"),browseText=makeNode("span");browse.append(proxy("bookPrev",null),browseText,proxy("bookNext",null));actions.append(browse);
  const sample=button("Ukázky – připravujeme","book",()=>{});sample.disabled=true;sample.title="Ukázkové stránky zatím nejsou dostupné.";actions.append(sample);detailPanel.append(actions);
  function sync(){empty.hidden=!detailPanel.hidden;for(const [id,b] of mirror){const src=$(id),label=b.querySelector("span");if(label.textContent!==src.textContent)label.textContent=src.textContent;b.disabled=src.disabled;const pressed=src.getAttribute("aria-pressed");if(pressed!==null)b.setAttribute("aria-pressed",pressed)}browse.hidden=$("bookBrowse").hidden;browseText.textContent=$("bookBrowseLabel").textContent}
  const obs=new MutationObserver(sync);obs.observe(originalTools,{subtree:true,attributes:true,attributeFilter:["hidden","disabled","aria-pressed"],childList:true,characterData:true});obs.observe(detailPanel,{attributes:true,attributeFilter:["hidden"]});sync();setSection("book");
- function helpLine(parent,glyph,txt,cls=""){const row=el("div","v25-help-line "+cls);row.append(icon(glyph),el("span","",txt));parent.append(row)}
- const brief=el("section","v25-card v25-quick-help");brief.append(el("h2","","Rychlá nápověda"));
+ function helpLine(parent,glyph,txt,cls=""){const row=makeNode("div","v25-help-line "+cls);row.append(icon(glyph),makeNode("span","",txt));parent.append(row)}
+ const brief=makeNode("section","v25-card v25-quick-help");brief.append(makeNode("h2","","Rychlá nápověda"));
  helpLine(brief,"pointer","Klikni na knihu pro výběr.");
  helpLine(brief,"rotate","Tažením otáčíš pohled.");
  helpLine(brief,"mouse","Kolečkem přibližuješ · Shift + stisk kolečka posouvá.","v25-desktop-help");
  helpLine(brief,"plus","Dvěma prsty přibližuješ a oddaluješ.","v25-touch-help");
  brief.append(button("Zobrazit ovládání","help",e=>help.open(e.currentTarget)));
  overview.insertBefore(brief,overview.querySelector(".viewer-info-trigger"));
- help.content.append(el("p","","Vítej ve Vieweru. Knihovnu můžeš procházet bez výběru místnosti nebo police."));
+ help.content.append(makeNode("p","","Vítej ve Vieweru. Knihovnu můžeš procházet bez výběru místnosti nebo police."));
  helpLine(help.content,"pointer","Kliknutím vybereš knihu; tažením levého tlačítka se otáčíš.");
  helpLine(help.content,"rotate","Stisk kolečka + tažení: otáčení kamery.","v25-desktop-help");
  helpLine(help.content,"mouse","Rolování kolečkem: zoom. Shift + stisk kolečka + tažení: posun.","v25-desktop-help");
  helpLine(help.content,"move","Tlačítka Pohyb a Otáčet přepnou funkci levého tlačítka.","v25-desktop-help");
  helpLine(help.content,"plus","Na dotykové obrazovce táhni prstem pro otáčení, dvěma prsty měň zoom.","v25-touch-help");
  helpLine(help.content,"home","Výběr místnosti a police najdeš pod Knihovna.");
- const remember=el("label","v25-onboard-choice"),cb=el("input");cb.type="checkbox";cb.checked=true;remember.append(cb,el("span","","Při příštím spuštění již nápovědu neotvírat."));help.content.append(remember,button("Rozumím, pokračovat",null,()=>help.d.close(),"v25-primary"));
+ const remember=makeNode("label","v25-onboard-choice"),cb=makeNode("input");cb.type="checkbox";cb.checked=true;remember.append(cb,makeNode("span","","Při příštím spuštění již nápovědu neotvírat."));help.content.append(remember,button("Rozumím, pokračovat",null,()=>help.d.close(),"v25-primary"));
  const key="knihovna.viewer.onboarding.v25";help.d.addEventListener("close",()=>{try{if(cb.checked)localStorage.setItem(key,"1");else localStorage.removeItem(key)}catch(_){}});
  document.body.classList.add("viewer25");
  document.addEventListener("DOMContentLoaded",()=>{try{if(localStorage.getItem(key)==="1")return}catch(_){}help.open(helpButton)},{once:true});
