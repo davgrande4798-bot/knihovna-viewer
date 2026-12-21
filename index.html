@@ -1,8 +1,18 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self';connect-src 'none';base-uri 'none';form-action 'none'"><title>Knihovna · Ukázková sbírka</title>
-<link rel="stylesheet" href="style.css">
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self';connect-src 'self';media-src 'self' blob:;base-uri 'none';form-action 'none'"><title>Knihovna · Ukázková sbírka</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="prezentace.css">
 <header><div class="wrap"><strong><svg viewBox="0 0 42 36" width="36" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 31V6h6v25zm11 0V3h6v28zm17 0L25 8l6-2 7 23z"/></svg>Knihovna</strong><small>UKÁZKOVÁ SBÍRKA</small><button id="restart">↺ Obnovit</button></div></header>
 <main class="wrap">
 <div class="intro"><div><h1>Moje knihovna</h1><div id="count"></div></div><div class="modes"><button id="real">Police</button><button id="tech">Rozměry</button></div></div>
+<section class="show" aria-label="Plná verze Knihovny">
+<div class="teaser"><img src="media/poster.webp" alt=""><div><small>PLNÁ VERZE · 3D</small><h2>Prohlídka Knihovny</h2></div></div>
+<div class="actions"><button id="film">▶ Přehrát video · 1:06</button><button id="photos">Galerie · 11 snímků</button></div>
+</section>
+<dialog id="mediaView" aria-labelledby="mediaTitle">
+<div class="mediaBar"><h2 id="mediaTitle"></h2><button id="dismiss">Zavřít ×</button></div>
+<div id="screen"></div>
+<div class="mediaBar" id="mediaFoot"><div id="pager"><button aria-label="Předchozí snímek" id="backPic">←</button><span id="counter"></span><button aria-label="Další snímek" id="nextPic">→</button></div><a id="openPic" target="_blank" rel="noopener">Plná velikost ↗</a><button id="getZip">Stáhnout vše · ZIP</button></div>
+<div id="notice" role="status"></div>
+</dialog>
 <div class="layout"><div>
 <div id="cabinet"></div>
 <div class="controls"><button id="prev" aria-label="Předchozí kniha">←</button><button id="close">Vyber hřbet knihy</button><button id="next" aria-label="Další kniha">→</button></div>
@@ -12,4 +22,5 @@
 <section id="panel"></section>
 </aside></div>
 <footer>© 2026 David Grande <span>Rozměry a vlastnictví jsou ilustrační. Změny platí jen do obnovení stránky.</span><a style="color:inherit" href="./LICENSE.txt">Podmínky použití</a></footer>
-</main><script src="app.js"></script></html>
+</main><script src="app.js"></script><script src="prezentace.js"></script></html>
+
