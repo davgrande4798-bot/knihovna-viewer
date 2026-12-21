@@ -1,0 +1,7 @@
+Knihovna – podmínky prezentační verze
+
+© 2026 David Grande. Všechna práva k vlastním chráněným částem projektu vyhrazena.
+
+Ukázku lze spustit v prohlížeči a vyzkoušet její funkce pro účely posouzení projektu. Zveřejnění ukázky samo o sobě neuděluje licenci k převzetí chráněných částí kódu, jejich úpravám, dalšímu šíření ani začlenění do jiného produktu. Pro další užití si prosím předem vyžádejte písemný souhlas příslušného nositele práv.
+
+Toto upozornění neomezuje oprávnění plynoucí ze zákona ani z podmínek služby GitHub. Obálky, ilustrace, značky a další materiály třetích stran zůstávají předmětem práv příslušných nositelů. Na součásti s vlastní licencí se vztahují jejich licenční podmínky.
