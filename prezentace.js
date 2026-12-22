@@ -45,13 +45,13 @@
  }
  el('film').onclick=async()=>{
   open(false);const {signal}=ctrl;
-  el('mediaTitle').textContent='Knihovna ve 3D · 1:06';
+  el('mediaTitle').textContent='Knihovna ve 3D · 1:30';
   video=document.createElement('video');video.controls=true;video.playsInline=true;video.muted=true;video.poster='media/01.webp';
   screen.replaceChildren(video);
   try{
-   const url=await asset('film',12848943,'video/mp4','Načítám video',signal);
+   const url=await asset('v2',14097469,'video/mp4','Načítám video',signal);
    if(signal.aborted)return;
-   const a=document.createElement('a');a.href=url;a.download='Knihovna-ukazka-CREW.mp4';a.textContent='Stáhnout video · MP4';
+   const a=document.createElement('a');a.href=url;a.download='Knihovna-ukazka-CREW-2.mp4';a.textContent='Stáhnout video · MP4';
    note.replaceChildren(a);a.style.color='#ffc4cc';
    video.src=url;video.play().catch(()=>{})
   }catch{if(!signal.aborted)note.textContent='Video se nepodařilo načíst. Zavři okno a zkus to znovu.'}
